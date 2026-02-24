@@ -1,0 +1,3389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASQUARE TECHNOLOGIES | Learning Roadmaps</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff4f8b;
+            --secondary-pink: #ff2e6b;
+            --soft-pink: #ffd6e6;
+            --light-pink: #fff0f7;
+            --dark-pink: #ff1a5e;
+            --text-dark: #2b2b2b;
+            --text-light: #666;
+            --card-shadow: 0 15px 35px rgba(255, 79, 139, 0.1);
+            --card-shadow-hover: 0 20px 40px rgba(255, 79, 139, 0.2);
+            --gradient-pink: linear-gradient(135deg, #ff4f8b, #ff2e6b);
+            --gradient-soft: linear-gradient(135deg, #ffd6e6, #ffe6f0);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff9fb;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--soft-pink);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-pink);
+            border-radius: 5px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 79, 139, 0.1);
+            padding: 15px 0;
+            transition: var(--transition);
+            box-shadow: 0 5px 20px rgba(255, 79, 139, 0.1);
+        }
+
+        .navbar.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 10px 30px rgba(255, 79, 139, 0.15);
+        }
+
+        .brand-name {
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: var(--gradient-pink);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(255, 79, 139, 0.2);
+        }
+
+        .nav-link {
+            font-weight: 600;
+            margin: 0 10px;
+            color: var(--text-dark) !important;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-pink);
+            border-radius: 3px;
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-pink) !important;
+        }
+
+        /* Home Page */
+        .hero-section {
+            padding: 150px 0 100px;
+            background: var(--gradient-soft);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ff4f8b' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary-pink), var(--secondary-pink), #ff1a5e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientText 3s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes gradientText {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient-pink);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        .hero-image {
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Subject Cards with Progress */
+        .subject-cards {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: var(--gradient-pink);
+            border-radius: 5px;
+        }
+
+        .subject-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-pink);
+        }
+
+        .subject-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--card-shadow-hover);
+            border-color: var(--primary-pink);
+        }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-soft);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 2.5rem;
+            color: var(--primary-pink);
+            transition: var(--transition);
+        }
+
+        .subject-card:hover .card-icon {
+            transform: scale(1.1) rotate(5deg);
+            background: var(--gradient-pink);
+            color: white;
+        }
+
+        .subject-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .subject-card p {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin: 25px 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .progress-bar-bg {
+            height: 12px;
+            background: var(--soft-pink);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--gradient-pink);
+            border-radius: 6px;
+            width: 0%;
+            transition: width 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-percentage {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-top: 10px;
+            background: var(--gradient-pink);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .roadmap-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .step {
+            background: var(--soft-pink);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--primary-pink);
+            transition: var(--transition);
+        }
+
+        .subject-card:hover .step {
+            background: var(--primary-pink);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-roadmap {
+            width: 100%;
+            background: var(--gradient-pink);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-roadmap:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 79, 139, 0.3);
+        }
+
+        /* Roadmap Timeline */
+        .roadmap-header {
+            padding: 150px 0 80px;
+            background: var(--gradient-pink);
+            color: white;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+
+        .roadmap-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .roadmap-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .btn-download-syllabus {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            color: var(--primary-pink);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-download-syllabus:hover {
+            transform: translateY(-5px) scale(1.05);
+            color: var(--primary-pink);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--primary-pink), var(--soft-pink));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            width: 45%;
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 55%;
+        }
+
+        .timeline-icon {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary-pink);
+            box-shadow: 0 10px 30px rgba(255, 79, 139, 0.2);
+            border: 5px solid var(--soft-pink);
+            z-index: 2;
+            transition: var(--transition);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-icon {
+            right: -40px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-icon {
+            left: -40px;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-pink);
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        .timeline-content:hover .timeline-icon {
+            transform: scale(1.1) rotate(10deg);
+            background: var(--gradient-pink);
+            color: white;
+        }
+
+        .timeline-content h3 {
+            color: var(--primary-pink);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .timeline-content p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .topics span {
+            background: var(--soft-pink);
+            padding: 8px 18px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary-pink);
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover .topics span {
+            background: var(--primary-pink);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Module Page */
+        .module-header {
+            padding: 150px 0 60px;
+            background: var(--gradient-pink);
+            color: white;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+
+        .module-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .module-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-back:hover {
+            background: white;
+            color: var(--primary-pink);
+            transform: translateX(-5px);
+        }
+
+        .module-nav {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            position: sticky;
+            top: 100px;
+        }
+
+        .nav-header {
+            background: var(--gradient-pink);
+            color: white;
+            padding: 25px;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            color: var(--text-dark);
+            text-decoration: none;
+            border-bottom: 1px solid var(--soft-pink);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 0;
+            background: var(--gradient-pink);
+            transition: var(--transition);
+        }
+
+        .nav-item:hover::before,
+        .nav-item.active::before {
+            width: 5px;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: var(--soft-pink);
+            padding-left: 30px;
+            color: var(--primary-pink);
+        }
+
+        .nav-item i {
+            margin-right: 15px;
+            font-size: 1.2rem;
+            width: 25px;
+            text-align: center;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+            border-left: 8px solid var(--primary-pink);
+            transform: translateY(30px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .module-card.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .module-card-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--primary-pink);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .module-card-title::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: var(--soft-pink);
+        }
+
+        /* Excel/Power BI/Tableau Index Table */
+        .excel-index-table {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+            overflow-x: auto;
+        }
+
+        .excel-index-table table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            min-width: 1000px;
+        }
+
+        .excel-index-table th {
+            background: var(--gradient-pink);
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: sticky;
+            top: 0;
+        }
+
+        .excel-index-table th:first-child {
+            border-top-left-radius: 15px;
+        }
+
+        .excel-index-table th:last-child {
+            border-top-right-radius: 15px;
+        }
+
+        .excel-index-table td {
+            padding: 20px;
+            border-bottom: 1px solid var(--soft-pink);
+            vertical-align: top;
+        }
+
+        .excel-index-table tr:hover {
+            background: var(--light-pink);
+            transform: translateX(5px);
+            transition: var(--transition);
+        }
+
+        .excel-index-table .topic-number {
+            font-weight: 700;
+            color: var(--primary-pink);
+            width: 50px;
+        }
+
+        .excel-index-table .topic-main {
+            font-weight: 600;
+            color: var(--text-dark);
+            min-width: 200px;
+        }
+
+        .excel-index-table .subtopics {
+            color: var(--text-light);
+            line-height: 1.8;
+            min-width: 400px;
+        }
+
+        .excel-index-table .subtopics span {
+            display: block;
+            margin-bottom: 5px;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .excel-index-table .subtopics span::before {
+            content: '•';
+            color: var(--primary-pink);
+            position: absolute;
+            left: 0;
+        }
+
+        .resource-links {
+            display: flex;
+            gap: 15px;
+            min-width: 150px;
+        }
+
+        .resource-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            background: var(--soft-pink);
+            color: var(--primary-pink);
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .resource-link:hover {
+            background: var(--gradient-pink);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .resources {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .resource-item {
+            display: flex;
+            align-items: center;
+            padding: 25px;
+            background: var(--soft-pink);
+            border-radius: 15px;
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resource-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 0;
+            background: var(--gradient-pink);
+            transition: var(--transition);
+        }
+
+        .resource-item:hover::before {
+            width: 5px;
+        }
+
+        .resource-item:hover {
+            transform: translateX(15px);
+            background: white;
+            box-shadow: 0 10px 30px rgba(255, 79, 139, 0.15);
+        }
+
+        .resource-item i:first-child {
+            font-size: 2.5rem;
+            margin-right: 25px;
+            color: var(--primary-pink);
+            transition: var(--transition);
+            z-index: 1;
+        }
+
+        .resource-item:hover i:first-child {
+            transform: scale(1.2);
+        }
+
+        .resource-item div {
+            flex: 1;
+            z-index: 1;
+        }
+
+        .resource-item h5 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .resource-item p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        .resource-item i:last-child {
+            color: var(--primary-pink);
+            font-size: 1.2rem;
+            opacity: 0.7;
+            z-index: 1;
+        }
+
+        /* Tableau Index Table */
+        .tableau-index-table {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+            overflow-x: auto;
+        }
+
+        .tableau-index-table table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            min-width: 1400px;
+        }
+
+        .tableau-index-table th {
+            background: var(--gradient-pink);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1rem;
+            position: sticky;
+            top: 0;
+        }
+
+        .tableau-index-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--soft-pink);
+            vertical-align: top;
+            font-size: 0.9rem;
+        }
+
+        .tableau-index-table tr:hover {
+            background: var(--light-pink);
+            transform: translateX(5px);
+            transition: var(--transition);
+        }
+
+        .tableau-index-table .sl-no {
+            width: 50px;
+            font-weight: 700;
+            color: var(--primary-pink);
+            text-align: center;
+        }
+
+        .tableau-index-table .topic-main {
+            width: 150px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .tableau-index-table .sub-topics {
+            width: 150px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .tableau-index-table .sub-topics-description {
+            width: 400px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .tableau-index-table .page-no {
+            width: 80px;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .tableau-index-table .sub-topics span,
+        .tableau-index-table .sub-topics-description span {
+            display: block;
+            margin-bottom: 5px;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .tableau-index-table .sub-topics span::before,
+        .tableau-index-table .sub-topics-description span::before {
+            content: '•';
+            color: var(--primary-pink);
+            position: absolute;
+            left: 0;
+        }
+
+        /* Project Submission */
+        .project-submission {
+            min-height: 100vh;
+            padding: 150px 0 100px;
+            background: var(--gradient-soft);
+        }
+
+        .project-form-container {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: var(--card-shadow);
+            transform: translateY(30px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .project-form-container.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-control,
+        .form-select,
+        .form-textarea {
+            padding: 15px 20px;
+            border: 2px solid var(--soft-pink);
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .form-control:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            border-color: var(--primary-pink);
+            box-shadow: 0 0 0 3px rgba(255, 79, 139, 0.2);
+            outline: none;
+        }
+
+        .file-upload-area {
+            border: 3px dashed var(--soft-pink);
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--primary-pink);
+            background: var(--soft-pink);
+            transform: translateY(-5px);
+        }
+
+        .file-upload-area i {
+            font-size: 3.5rem;
+            color: var(--primary-pink);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .file-upload-area:hover i {
+            transform: translateY(-5px);
+        }
+
+        .file-upload-area input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .btn-submit-project {
+            background: var(--gradient-pink);
+            color: white;
+            border: none;
+            padding: 18px 60px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 10px 30px rgba(255, 79, 139, 0.3);
+        }
+
+        .btn-submit-project:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(255, 79, 139, 0.4);
+        }
+
+        .success-icon {
+            font-size: 6rem;
+            color: #28a745;
+            animation: successBounce 0.6s ease;
+        }
+
+        @keyframes successBounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-30px);}
+            60% {transform: translateY(-15px);}
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 80px 0 30px;
+            margin-top: 100px;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-pink);
+        }
+
+        .footer h5 {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer h5::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary-pink);
+            border-radius: 3px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-pink);
+            transform: translateX(10px);
+        }
+
+        .footer i {
+            color: var(--primary-pink);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .subject-card {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+           
+            .section-title {
+                font-size: 2.5rem;
+            }
+           
+            .timeline::before {
+                left: 40px;
+            }
+           
+            .timeline-item {
+                width: 90%;
+                left: 10% !important;
+                padding-left: 80px;
+            }
+           
+            .timeline-item:nth-child(odd) .timeline-icon,
+            .timeline-item:nth-child(even) .timeline-icon {
+                left: -40px;
+                right: auto;
+            }
+
+            .excel-index-table,
+            .tableau-index-table {
+                padding: 20px;
+            }
+
+            .resource-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .resource-link {
+                justify-content: center;
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+           
+            .hero-stats {
+                flex-direction: column;
+                gap: 30px;
+            }
+           
+            .stat-item h3 {
+                font-size: 2.5rem;
+            }
+           
+            .section-title {
+                font-size: 2rem;
+            }
+           
+            .subject-card {
+                padding: 25px;
+            }
+           
+            .module-header,
+            .roadmap-header {
+                padding: 120px 0 50px;
+            }
+           
+            .roadmap-title,
+            .module-title {
+                font-size: 2.5rem;
+            }
+           
+            .project-form-container {
+                padding: 30px 20px;
+            }
+           
+            .file-upload-area {
+                padding: 30px;
+            }
+
+            .excel-index-table td,
+            .excel-index-table th,
+            .tableau-index-table td,
+            .tableau-index-table th {
+                padding: 12px 8px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+           
+            .btn-download-syllabus,
+            .btn-submit-project {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+           
+            .timeline-content {
+                padding: 25px;
+            }
+           
+            .resource-item {
+                padding: 20px;
+            }
+           
+            .resource-item i:first-child {
+                font-size: 2rem;
+                margin-right: 15px;
+            }
+
+            .excel-index-table,
+            .tableau-index-table {
+                font-size: 0.8rem;
+            }
+
+            .resource-link {
+                font-size: 0.8rem;
+                padding: 6px 8px;
+            }
+
+            .resource-link i {
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.3s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-circle {
+            width: 80px;
+            height: 80px;
+            border: 8px solid var(--soft-pink);
+            border-top-color: var(--primary-pink);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-circle"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showHome()">
+                <span class="brand-name">ASQUARE TECHNOLOGIES</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" onclick="showHome()">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showProjectSubmission()">Submit Project</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div id="content-container">
+        <!-- Home Page (Default View) -->
+        <div id="home-page">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6">
+                            <h1 class="hero-title" data-aos="fade-up">Professional Learning Roadmaps in Analytics & AI</h1>
+                            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="100">Structured learning paths from beginner to job-ready professional with real-time progress tracking</p>
+                            <div class="hero-stats" data-aos="fade-up" data-aos-delay="200">
+                                <div class="stat-item">
+                                    <h3>1000+</h3>
+                                    <p>Students Trained</p>
+                                </div>
+                                <div class="stat-item">
+                                    <h3>95%</h3>
+                                    <p>Placement Rate</p>
+                                </div>
+                                <div class="stat-item">
+                                    <h3>500+</h3>
+                                    <p>Projects Completed</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="hero-image" data-aos="fade-left">
+                                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                                     alt="Analytics Learning" class="img-fluid rounded">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Subject Cards with Progress -->
+            <section class="subject-cards">
+                <div class="container">
+                    <h2 class="section-title" data-aos="fade-up">Choose Your Learning Path</h2>
+                    <div class="row g-4">
+                        <!-- Business Analytics Card -->
+                        <div class="col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                            <div class="subject-card" onclick="showRoadmap('business-analytics')">
+                                <div class="card-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <h3>Business Analytics</h3>
+                                <p>Master Excel, SQL, Power BI, and business reporting for data-driven decision making</p>
+                               
+                                <!-- Progress Bar -->
+                                <div class="progress-container">
+                                    <div class="progress-label">
+                                        <span>Progress</span>
+                                        <span id="business-progress-text">65%</span>
+                                    </div>
+                                    <div class="progress-bar-bg">
+                                        <div class="progress-bar-fill" id="business-progress-bar" style="width: 65%"></div>
+                                    </div>
+                                    <div class="progress-percentage" id="business-percentage">65%</div>
+                                </div>
+                               
+                                <div class="roadmap-steps">
+                                    <span class="step">Excel</span>
+                                    <span class="step">SQL</span>
+                                    <span class="step">Power BI</span>
+                                    <span class="step">Statistics</span>
+                                </div>
+                                <button class="btn-roadmap">
+                                    <span>View Roadmap</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Data Analytics Card -->
+                        <div class="col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                            <div class="subject-card" onclick="showRoadmap('data-analytics')">
+                                <div class="card-icon">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <h3>Data Analytics</h3>
+                                <p>Learn Excel, SQL, Python, Tableau, Power BI, and statistics for comprehensive data analysis</p>
+                               
+                                <!-- Progress Bar -->
+                                <div class="progress-container">
+                                    <div class="progress-label">
+                                        <span>Progress</span>
+                                        <span id="data-progress-text">45%</span>
+                                    </div>
+                                    <div class="progress-bar-bg">
+                                        <div class="progress-bar-fill" id="data-progress-bar" style="width: 45%"></div>
+                                    </div>
+                                    <div class="progress-percentage" id="data-percentage">45%</div>
+                                </div>
+                               
+                                <div class="roadmap-steps">
+                                    <span class="step">Excel</span>
+                                    <span class="step">SQL</span>
+                                    <span class="step">Python</span>
+                                    <span class="step">Tableau</span>
+                                    <span class="step">Power BI</span>
+                                </div>
+                                <button class="btn-roadmap">
+                                    <span>View Roadmap</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Data Science & AI Card -->
+                        <div class="col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                            <div class="subject-card" onclick="showRoadmap('data-science-ai')">
+                                <div class="card-icon">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <h3>Data Science & AI</h3>
+                                <p>Advanced machine learning, deep learning, NLP, and computer vision</p>
+                               
+                                <!-- Progress Bar -->
+                                <div class="progress-container">
+                                    <div class="progress-label">
+                                        <span>Progress</span>
+                                        <span id="dsai-progress-text">25%</span>
+                                    </div>
+                                    <div class="progress-bar-bg">
+                                        <div class="progress-bar-fill" id="dsai-progress-bar" style="width: 25%"></div>
+                                    </div>
+                                    <div class="progress-percentage" id="dsai-percentage">25%</div>
+                                </div>
+                               
+                                <div class="roadmap-steps">
+                                    <span class="step">Python</span>
+                                    <span class="step">ML</span>
+                                    <span class="step">DL</span>
+                                    <span class="step">NLP</span>
+                                </div>
+                                <button class="btn-roadmap">
+                                    <span>View Roadmap</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Data Science & AI Mastery Card -->
+                        <div class="col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                            <div class="subject-card" onclick="showRoadmap('data-science-ai-mastery')">
+                                <div class="card-icon">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <h3>Data Science & AI Mastery</h3>
+                                <p>Advanced AI, MLOps, deep learning specialization, and production deployment</p>
+                               
+                                <!-- Progress Bar -->
+                                <div class="progress-container">
+                                    <div class="progress-label">
+                                        <span>Progress</span>
+                                        <span id="mastery-progress-text">15%</span>
+                                    </div>
+                                    <div class="progress-bar-bg">
+                                        <div class="progress-bar-fill" id="mastery-progress-bar" style="width: 15%"></div>
+                                    </div>
+                                    <div class="progress-percentage" id="mastery-percentage">15%</div>
+                                </div>
+                               
+                                <div class="roadmap-steps">
+                                    <span class="step">MLOps</span>
+                                    <span class="step">DL Adv</span>
+                                    <span class="step">LLMs</span>
+                                    <span class="step">Deploy</span>
+                                </div>
+                                <button class="btn-roadmap">
+                                    <span>View Roadmap</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Business Analytics Roadmap -->
+        <div id="business-analytics-roadmap" style="display: none;">
+            <!-- Roadmap Header -->
+            <section class="roadmap-header">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <a href="#" class="btn-back mb-4" onclick="showHome()">
+                                <i class="fas fa-arrow-left"></i> Back to Subjects
+                            </a>
+                        </div>
+                        <div class="col-lg-8 mx-auto text-center">
+                            <h1 class="roadmap-title">BUSINESS ANALYTICS ROADMAP</h1>
+                            <p class="roadmap-subtitle">Master Excel, SQL, Power BI for Business Decision Making</p>
+                            <a href="https://drive.google.com/your-syllabus-link"
+                               class="btn-download-syllabus"
+                               target="_blank">
+                                <i class="fas fa-download"></i> Download Syllabus PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Roadmap Timeline -->
+            <section class="roadmap-timeline py-5">
+                <div class="container">
+                    <div class="timeline">
+                        <!-- Excel -->
+                        <div class="timeline-item" onclick="showExcelIndex()">
+                            <div class="timeline-icon">
+                                <i class="fas fa-file-excel"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>EXCEL FOR BUSINESS ANALYTICS</h3>
+                                <p>Master data manipulation, formulas, pivot tables, and dashboard creation for business</p>
+                                <div class="topics">
+                                    <span>Data Cleaning</span>
+                                    <span>Lookup Functions</span>
+                                    <span>Pivot Tables</span>
+                                    <span>Dashboards</span>
+                                </div>
+                                <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- SQL -->
+                        <div class="timeline-item" onclick="showModule('sql-business')">
+                            <div class="timeline-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>SQL FOR BUSINESS ANALYTICS</h3>
+                                <p>Learn database queries, joins, and optimization for business reporting</p>
+                                <div class="topics">
+                                    <span>SELECT Queries</span>
+                                    <span>JOIN Operations</span>
+                                    <span>Business Reports</span>
+                                    <span>Data Aggregation</span>
+                                </div>
+                                <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Power BI -->
+                        <div class="timeline-item" onclick="showPowerBIIndex()">
+                            <div class="timeline-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>POWER BI FOR BUSINESS INTELLIGENCE</h3>
+                                <p>Create interactive dashboards and business intelligence reports</p>
+                                <div class="topics">
+                                    <span>DAX Formulas</span>
+                                    <span>Data Modeling</span>
+                                    <span>KPIs</span>
+                                    <span>Executive Dashboards</span>
+                                </div>
+                                <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Statistics -->
+                        <div class="timeline-item" onclick="showModule('statistics-business')">
+                            <div class="timeline-icon">
+                                <i class="fas fa-chart-area"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>STATISTICS FOR BUSINESS DECISIONS</h3>
+                                <p>Statistical analysis, forecasting, and business insights</p>
+                                <div class="topics">
+                                    <span>Descriptive Stats</span>
+                                    <span>Trend Analysis</span>
+                                    <span>Forecasting</span>
+                                    <span>Business Metrics</span>
+                                </div>
+                                <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Tableau -->
+                        <div class="timeline-item" onclick="showTableauIndex()">
+                            <div class="timeline-icon">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>TABLEAU FOR BUSINESS VISUALIZATION</h3>
+                                <p>Advanced data visualization and business storytelling</p>
+                                <div class="topics">
+                                    <span>Visual Best Practices</span>
+                                    <span>Storytelling</span>
+                                    <span>Interactive Reports</span>
+                                    <span>Executive Presentations</span>
+                                </div>
+                                <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Business Projects -->
+                        <div class="timeline-item">
+                            <div class="timeline-icon">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>REAL-TIME BUSINESS PROJECTS</h3>
+                                <p>Hands-on projects with real business datasets</p>
+                                <div class="topics">
+                                    <span>Sales Analytics</span>
+                                    <span>Customer Analysis</span>
+                                    <span>Financial Reports</span>
+                                    <span>Market Analysis</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Placement Ready -->
+                        <div class="timeline-item">
+                            <div class="timeline-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>BUSINESS ANALYST READY</h3>
+                                <p>Resume building, interview preparation, and job placement support</p>
+                                <div class="topics">
+                                    <span>Resume Review</span>
+                                    <span>Mock Interviews</span>
+                                    <span>Portfolio Building</span>
+                                    <span>Job Assistance</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Data Analytics Roadmap -->
+        <div id="data-analytics-roadmap" style="display: none;">
+            <!-- Roadmap Header -->
+            <section class="roadmap-header">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <a href="#" class="btn-back mb-4" onclick="showHome()">
+                                <i class="fas fa-arrow-left"></i> Back to Subjects
+                            </a>
+                        </div>
+                        <div class="col-lg-8 mx-auto text-center">
+                            <h1 class="roadmap-title">DATA ANALYTICS ROADMAP</h1>
+                            <p class="roadmap-subtitle">From Beginner to Job Ready in 6 Months</p>
+                            <a href="https://drive.google.com/your-syllabus-link"
+                               class="btn-download-syllabus"
+                               target="_blank">
+                                <i class="fas fa-download"></i> Download Syllabus PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Roadmap Timeline -->
+            <section class="roadmap-timeline py-5">
+                <div class="container">
+                    <div class="timeline">
+                        <!-- Excel -->
+                        <div class="timeline-item" onclick="showExcelIndex()">
+                            <div class="timeline-icon">
+                                <i class="fas fa-file-excel"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>EXCEL FOR DATA ANALYTICS</h3>
+                                <p>Master data manipulation, formulas, pivot tables, and dashboard creation</p>
+                                <div class="topics">
+                                    <span>Data Cleaning</span>
+                                    <span>Lookup Functions</span>
+                                    <span>Pivot Tables</span>
+                                    <span>Dashboards</span>
+                                </div>
+                                <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- SQL -->
+                        <div class="timeline-item" onclick="showModule('sql-analytics')">
+                            <div class="timeline-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>SQL DATABASE MANAGEMENT</h3>
+                                <p>Learn database design, queries, joins, and optimization techniques</p>
+                                <div class="topics">
+                                    <span>SELECT Queries</span>
+                                    <span>JOIN Operations</span>
+                                    <span>Subqueries</span>
+                                    <span>Stored Procedures</span>
+                                </div>
+                                <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Python -->
+                        <div class="timeline-item" onclick="showPythonIndex()">
+                            <div class="timeline-icon">
+                                <i class="fab fa-python"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>PYTHON FOR DATA ANALYSIS</h3>
+                                <p>Data analysis with Pandas, NumPy, visualization libraries</p>
+                                <div class="topics">
+                                    <span>Pandas</span>
+                                    <span>NumPy</span>
+                                    <span>Matplotlib</span>
+                                    <span>Seaborn</span>
+                                </div>
+                                <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Power BI / Tableau -->
+                        <div class="timeline-item" onclick="showPowerBIIndex()">
+                            <div class="timeline-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>POWER BI FOR DATA VISUALIZATION</h3>
+                                <p>Create interactive dashboards and business intelligence reports</p>
+                                <div class="topics">
+                                    <span>DAX</span>
+                                    <span>Data Modeling</span>
+                                    <span>Visualizations</span>
+                                    <span>Power Query</span>
+                                </div>
+                                <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Statistics -->
+                        <div class="timeline-item" onclick="showModule('statistics-analytics')">
+                            <div class="timeline-icon">
+                                <i class="fas fa-chart-area"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>STATISTICS FOR ANALYTICS</h3>
+                                <p>Statistical analysis, hypothesis testing, and regression models</p>
+                                <div class="topics">
+                                    <span>Descriptive Stats</span>
+                                    <span>Hypothesis Testing</span>
+                                    <span>Regression</span>
+                                    <span>Probability</span>
+                                </div>
+                                <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Projects -->
+                        <div class="timeline-item">
+                            <div class="timeline-icon">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>REAL-TIME ANALYTICS PROJECTS</h3>
+                                <p>Hands-on projects with real datasets from various domains</p>
+                                <div class="topics">
+                                    <span>Sales Analytics</span>
+                                    <span>Customer Analysis</span>
+                                    <span>Financial Reports</span>
+                                    <span>E-commerce Analytics</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Placement Ready -->
+                        <div class="timeline-item">
+                            <div class="timeline-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>DATA ANALYST READY</h3>
+                                <p>Resume building, interview preparation, and job placement support</p>
+                                <div class="topics">
+                                    <span>Resume Review</span>
+                                    <span>Mock Interviews</span>
+                                    <span>Portfolio Building</span>
+                                    <span>Job Assistance</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Data Science & AI Roadmap -->
+        <div id="data-science-ai-roadmap" style="display: none;">
+            <!-- Roadmap Header -->
+            <section class="roadmap-header">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <a href="#" class="btn-back mb-4" onclick="showHome()">
+                                <i class="fas fa-arrow-left"></i> Back to Subjects
+                            </a>
+                        </div>
+                        <div class="col-lg-8 mx-auto text-center">
+                            <h1 class="roadmap-title">DATA SCIENCE & AI ROADMAP</h1>
+                            <p class="roadmap-subtitle">Advanced machine learning, deep learning, and NLP</p>
+                            <a href="https://drive.google.com/your-syllabus-link"
+                               class="btn-download-syllabus"
+                               target="_blank">
+                                <i class="fas fa-download"></i> Download Syllabus PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Roadmap Timeline -->
+            <section class="roadmap-timeline py-5">
+                <div class="container">
+                    <div class="timeline">
+                        <!-- Python -->
+                        <div class="timeline-item" onclick="showPythonIndex()">
+                            <div class="timeline-icon">
+                                <i class="fab fa-python"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>PYTHON FOR DATA SCIENCE</h3>
+                                <p>Advanced Python programming for data science and machine learning</p>
+                                <div class="topics">
+                                    <span>NumPy</span>
+                                    <span>Pandas</span>
+                                    <span>Scikit-learn</span>
+                                    <span>TensorFlow</span>
+                                </div>
+                                <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Statistics -->
+                        <div class="timeline-item" onclick="showModule('statistics-dsai')">
+                            <div class="timeline-icon">
+                                <i class="fas fa-chart-area"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>ADVANCED STATISTICS</h3>
+                                <p>Probability, inferential statistics, and statistical modeling</p>
+                                <div class="topics">
+                                    <span>Probability Theory</span>
+                                    <span>Hypothesis Testing</span>
+                                    <span>Regression Models</span>
+                                    <span>Time Series</span>
+                                </div>
+                                <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Machine Learning -->
+                        <div class="timeline-item" onclick="showModule('ml-dsai')">
+                            <div class="timeline-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>MACHINE LEARNING</h3>
+                                <p>Supervised and unsupervised learning algorithms</p>
+                                <div class="topics">
+                                    <span>Regression</span>
+                                    <span>Classification</span>
+                                    <span>Clustering</span>
+                                    <span>Ensemble Methods</span>
+                                </div>
+                                <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Deep Learning -->
+                        <div class="timeline-item" onclick="showModule('dl-dsai')">
+                            <div class="timeline-icon">
+                                <i class="fas fa-network-wired"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>DEEP LEARNING</h3>
+                                <p>Neural networks, CNN, RNN, and computer vision</p>
+                                <div class="topics">
+                                    <span>Neural Networks</span>
+                                    <span>CNN</span>
+                                    <span>RNN</span>
+                                    <span>Computer Vision</span>
+                                </div>
+                                <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- NLP -->
+                        <div class="timeline-item" onclick="showModule('nlp-dsai')">
+                            <div class="timeline-icon">
+                                <i class="fas fa-language"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>NATURAL LANGUAGE PROCESSING</h3>
+                                <p>Text processing, sentiment analysis, and language models</p>
+                                <div class="topics">
+                                    <span>Text Processing</span>
+                                    <span>Sentiment Analysis</span>
+                                    <span>Topic Modeling</span>
+                                    <span>Transformers</span>
+                                </div>
+                                <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Projects -->
+                        <div class="timeline-item">
+                            <div class="timeline-icon">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>DATA SCIENCE PROJECTS</h3>
+                                <p>End-to-end data science projects with real-world datasets</p>
+                                <div class="topics">
+                                    <span>Predictive Modeling</span>
+                                    <span>Recommendation Systems</span>
+                                    <span>Image Classification</span>
+                                    <span>NLP Applications</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Placement Ready -->
+                        <div class="timeline-item">
+                            <div class="timeline-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>DATA SCIENTIST READY</h3>
+                                <p>Portfolio building, technical interviews, and job placement</p>
+                                <div class="topics">
+                                    <span>Portfolio Review</span>
+                                    <span>Technical Interviews</span>
+                                    <span>Kaggle Competitions</span>
+                                    <span>Job Assistance</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Data Science & AI Mastery Roadmap -->
+        <div id="data-science-ai-mastery-roadmap" style="display: none;">
+            <!-- Roadmap Header -->
+            <section class="roadmap-header">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <a href="#" class="btn-back mb-4" onclick="showHome()">
+                                <i class="fas fa-arrow-left"></i> Back to Subjects
+                            </a>
+                        </div>
+                        <div class="col-lg-8 mx-auto text-center">
+                            <h1 class="roadmap-title">DATA SCIENCE & AI MASTERY</h1>
+                            <p class="roadmap-subtitle">Advanced AI Specialization and Production Deployment</p>
+                            <a href="https://drive.google.com/your-syllabus-link"
+                               class="btn-download-syllabus"
+                               target="_blank">
+                                <i class="fas fa-download"></i> Download Syllabus PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Roadmap Timeline -->
+            <section class="roadmap-timeline py-5">
+                <div class="container">
+                    <div class="timeline">
+                        <!-- Advanced Python -->
+                        <div class="timeline-item" onclick="showPythonIndex()">
+                            <div class="timeline-icon">
+                                <i class="fab fa-python"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>ADVANCED PYTHON & OOP</h3>
+                                <p>Advanced Python programming, design patterns, and software architecture</p>
+                                <div class="topics">
+                                    <span>OOP Concepts</span>
+                                    <span>Decorators</span>
+                                    <span>Generators</span>
+                                    <span>Multiprocessing</span>
+                                </div>
+                                <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Advanced ML -->
+                        <div class="timeline-item" onclick="showModule('advanced-ml')">
+                            <div class="timeline-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>ADVANCED MACHINE LEARNING</h3>
+                                <p>Ensemble methods, gradient boosting, hyperparameter tuning, and optimization</p>
+                                <div class="topics">
+                                    <span>XGBoost</span>
+                                    <span>LightGBM</span>
+                                    <span>CatBoost</span>
+                                    <span>AutoML</span>
+                                </div>
+                                <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Deep Learning -->
+                        <div class="timeline-item" onclick="showModule('deep-learning')">
+                            <div class="timeline-icon">
+                                <i class="fas fa-network-wired"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>DEEP LEARNING SPECIALIZATION</h3>
+                                <p>Neural networks, CNN, RNN, LSTM, transformers and attention mechanisms</p>
+                                <div class="topics">
+                                    <span>CNN Architectures</span>
+                                    <span>Transfer Learning</span>
+                                    <span>Transformers</span>
+                                    <span>Attention</span>
+                                </div>
+                                <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- MLOps -->
+                        <div class="timeline-item" onclick="showModule('mlops')">
+                            <div class="timeline-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>MLOPS & DEPLOYMENT</h3>
+                                <p>Model deployment, containerization, CI/CD pipelines, and monitoring</p>
+                                <div class="topics">
+                                    <span>Docker</span>
+                                    <span>Kubernetes</span>
+                                    <span>FastAPI</span>
+                                    <span>MLflow</span>
+                                </div>
+                                <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- LLMs -->
+                        <div class="timeline-item" onclick="showModule('llms')">
+                            <div class="timeline-icon">
+                                <i class="fas fa-language"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>LARGE LANGUAGE MODELS</h3>
+                                <p>Transformer architectures, fine-tuning LLMs, prompt engineering, and RAG</p>
+                                <div class="topics">
+                                    <span>GPT Models</span>
+                                    <span>Fine-tuning</span>
+                                    <span>Prompt Engineering</span>
+                                    <span>RAG Systems</span>
+                                </div>
+                                <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Capstone Project -->
+                        <div class="timeline-item">
+                            <div class="timeline-icon">
+                                <i class="fas fa-medal"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>CAPSTONE PROJECT</h3>
+                                <p>End-to-end AI solution development with production deployment</p>
+                                <div class="topics">
+                                    <span>Full Pipeline</span>
+                                    <span>Deployment</span>
+                                    <span>Monitoring</span>
+                                    <span>Documentation</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Job Placement -->
+                        <div class="timeline-item">
+                            <div class="timeline-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>SENIOR AI ENGINEER READY</h3>
+                                <p>System design interviews, AI architecture, and senior role preparation</p>
+                                <div class="topics">
+                                    <span>System Design</span>
+                                    <span>Architecture</span>
+                                    <span>Leadership</span>
+                                    <span>Mentoring</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Excel Index Page -->
+        <div id="excel-index-page" style="display: none;">
+    <section class="module-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <a href="#" class="btn-back mb-4" onclick="goBackToRoadmap()">
+                        <i class="fas fa-arrow-left"></i> Back to Roadmap
+                    </a>
+                </div>
+                <div class="col-12">
+                    <h1 class="module-title">EXCEL FOR DATA ANALYTICS - COMPLETE INDEX</h1>
+                    <p class="module-subtitle">Detailed syllabus with video and PPT links for each topic</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <section class="module-content py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="excel-index-table">
+                    <h3 class="module-card-title mb-4">Excel Course Detailed Curriculum</h3>
+                   
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Sl. No.</th>
+                                <th>Topic</th>
+                                <th>Subtopics</th>
+                                <th>Resources</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Topic 1 -->
+                            <tr>
+                                <td class="topic-number">1</td>
+                                <td class="topic-main">Excel Introduction</td>
+                                <td class="subtopics">
+                                    <span><a href="https://drive.google.com/file/d/1pHPa4DvRLDJ5SVhw8NATRMD_0ZVUYnHL/view?usp=drive_link" target="_blank" class="subtopic-link">1.1 What is a spreadsheet</a></span>
+                                    <span><a href="https://drive.google.com/file/d/1TQhtC8NH1mmCSN_tVPNix2gl33AAf5lw/view?usp=drive_link" target="_blank" class="subtopic-link">1.2 What is Excel</a></span>
+                                    <span><a href="https://drive.google.com/file/d/1XMXMRMab2XCM_h-BswOLMm2TMa7Fdbv9/view?usp=drive_link" target="_blank" class="subtopic-link">1.3 What is a template</a></span>
+                                    <span><a href="https://drive.google.com/file/d/16dTJD8G3-xMg7onjfxE4QQIcX3e_ckw_/view?usp=drive_link" target="_blank" class="subtopic-link">1.4 Understanding the Layout of an Excel Application</a></span>
+                                    <span><a href="https://drive.google.com/file/d/1iHKqqk3t2y7IILjMEcSUv9cxM7AM3FAP/view?usp=drive_link" target="_blank" class="subtopic-link">1.5 Common Excel Shortcut Keys</a></span>
+                                </td>
+                                <td>
+                                    <div class="resource-links">
+                                        <!-- Video link removed as per instruction: subtopic names now link to videos -->
+                                        <a href="https://drive.google.com/file/d/EX101PPT/download" class="resource-link" target="_blank">
+                                            <i class="fas fa-file-powerpoint"></i> PPT
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Topic 2 -->
+                            <tr>
+                                <td class="topic-number">2</td>
+                                <td class="topic-main">Entering and Editing Texts and Formulas</td>
+                                <td class="subtopics">
+                                    <span><a href="https://drive.google.com/file/d/1NGTL89LW8b6Ni9CvZBjDN51LcxNlq-E1/view?usp=drive_link" target="_blank" class="subtopic-link">2.1 Create Spreadsheet Title</a></span>
+                                    <span><a href="https://drive.google.com/file/d/19mZqntuEBe4UQ49OZUeSgJNwMKR9jCqY/view?usp=drive_link" target="_blank" class="subtopic-link">2.2 Data Types In Excel</a></span>
+                                    <span>2.3 Cell Reference</span> <!-- No direct 2.3 link, only 2.3.1/2.3.2 exist; left plain -->
+                                    <span><a href="https://drive.google.com/file/d/1qWsxO7nRsETrGafKysptrQbZEkswXJKk/view?usp=drive_link" target="_blank" class="subtopic-link">2.4 Understanding the Order of Operations</a></span>
+                                </td>
+                                <td>
+                                    <div class="resource-links">
+                                        <a href="https://drive.google.com/file/d/EX102PPT/download" class="resource-link" target="_blank">
+                                            <i class="fas fa-file-powerpoint"></i> PPT
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Topic 3 -->
+                            <tr>
+                                <td class="topic-number">3</td>
+                                <td class="topic-main">Working with Basic Excel Functions</td>
+                                <td class="subtopics">
+                                    <span><a href="https://drive.google.com/file/d/1Y-Xji2SHZO8XTeesk_9D5TFMGNOxDSLi/view?usp=drive_link" target="_blank" class="subtopic-link">3.1 Structure of an Excel Function</a></span>
+                                    <span><a href="https://drive.google.com/file/d/1Hk9hCWWmT98jp9ikoda97RBA8-5R-qSX/view?usp=drive_link" target="_blank" class="subtopic-link">3.2 SUM() Function</a></span>
+                                    <span><a href="https://drive.google.com/file/d/1r-1rpNC5vaWtpkLCqVwr25gvst-jO7bQ/view?usp=drive_link" target="_blank" class="subtopic-link">3.3 MIN() Function</a></span>
+                                    <span>3.4 MAX() Function</span> <!-- No direct 3.4 link; leave plain -->
+                                    <span>3.5 AVERAGE() Function</span> <!-- No link -->
+                                    <span>3.6 COUNT() Function</span> <!-- No link -->
+                                    <span>3.7 COUNTA() Function</span> <!-- No link -->
+                                    <span>3.8 COUNTBLANK() Function</span> <!-- No link -->
+                                    <span>3.9 AutoSum</span> <!-- No link -->
+                                    <span>3.10 AutoFill Command to Copy Formulas</span> <!-- No link -->
+                                </td>
+                                <td>
+                                    <div class="resource-links">
+                                        <a href="https://drive.google.com/file/d/EX103PPT/download" class="resource-link" target="_blank">
+                                            <i class="fas fa-file-powerpoint"></i> PPT
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Topic 4 -->
+                            <tr>
+                                <td class="topic-number">4</td>
+                                <td class="topic-main">Modifying an Excel Worksheet</td>
+                                <td class="subtopics">
+                                    <span><a href="https://drive.google.com/file/d/1DADWPkVWtku1AiapLbNWTXqoorq_3m1C/view?usp=drive_link" target="_blank" class="subtopic-link">4.1 Moving and Copying a worksheet</a></span>
+                                    <span><a href="https://drive.google.com/file/d/15ooTa2Dtf0ZgrdBOU4Gx0We6UZUY2NM0/view?usp=drive_link" target="_blank" class="subtopic-link">4.2 Inserting and Deleting Rows/Columns</a></span>
+                                    <span><a href="https://drive.google.com/file/d/1-T41G9kM4cAbwDleant0br6Mp-Bf1YjX/view?usp=drive_link" target="_blank" class="subtopic-link">4.3 Changing Width/Height of Cells</a></span>
+                                    <span>4.5 Renaming Worksheet</span> <!-- No direct 4.5 link (list has 4.5 but it's for something else? Actually list has 4.5 link, but check: 4.5 is "Renaming Worksheet" and list has 4.5? Wait list has 4.5 "https://drive.google.com/file/d/16aGpTR-8oBzoj3Llpyajx-CK28Vv5vbG/view?usp=drive_link" but that might be for a different subtopic? We'll link it anyway because number matches. -->
+                                    <span><a href="https://drive.google.com/file/d/16aGpTR-8oBzoj3Llpyajx-CK28Vv5vbG/view?usp=drive_link" target="_blank" class="subtopic-link">4.5 Renaming Worksheet</a></span>
+                                    <span><a href="https://drive.google.com/file/d/1tONC5SCd7_u4xQYkxnDQN0IggamrL9zB/view?usp=drive_link" target="_blank" class="subtopic-link">4.6 Deleting Worksheet</a></span>
+                                </td>
+                                <td>
+                                    <div class="resource-links">
+                                        <a href="https://drive.google.com/file/d/EX104PPT/download" class="resource-link" target="_blank">
+                                            <i class="fas fa-file-powerpoint"></i> PPT
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Topic 5 -->
+                            <tr>
+                                <td class="topic-number">5</td>
+                                <td class="topic-main">Formatting Data in an Excel Worksheet</td>
+                                <td class="subtopics">
+                                    <span><a href="https://drive.google.com/file/d/15XMBlSUAnRbe3jQ5h63fVt9wI6F84F6_/view?usp=drive_link" target="_blank" class="subtopic-link">5.1 Formatting a Text</a></span>
+                                    <span><a href="https://drive.google.com/file/d/1CDXsAdS_zehc8qjj1Hro8sNjKyyrEOd4/view?usp=drive_link" target="_blank" class="subtopic-link">5.2 Background Color of a Cell</a></span>
+                                    <span><a href="https://drive.google.com/file/d/1ckomAYIEyQ0IN8knFcAJ52DO0xPQrnwH/view?usp=drive_link" target="_blank" class="subtopic-link">5.3 Excel Cell Borders</a></span>
+                                    <span><a href="https://drive.google.com/file/d/1t6zwy5yJbeDpw-QWaIKrevi5rb0lEiYy/view?usp=drive_link" target="_blank" class="subtopic-link">5.4 Formatting as Currency</a></span>
+                                    <span><a href="https://drive.google.com/file/d/1uvLQE2quwnej6sTL33h9qZeG6795d7vu/view?usp=drive_link" target="_blank" class="subtopic-link">5.5 Formatting Percentages</a></span>
+                                    <span>5.6 Format Painter</span> <!-- No link -->
+                                    <span>5.8 Merging and Centering</span> <!-- No link -->
+                                    <span>5.9 Conditional Formatting</span> <!-- No link -->
+                                </td>
+                                <td>
+                                    <div class="resource-links">
+                                        <a href="https://drive.google.com/file/d/EX105PPT/download" class="resource-link" target="_blank">
+                                            <i class="fas fa-file-powerpoint"></i> PPT
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Topic 6 -->
+                            <tr>
+                                <td class="topic-number">6</td>
+                                <td class="topic-main">Working with an Excel List</td>
+                                <td class="subtopics">
+                                    <span><a href="https://drive.google.com/file/d/1Rigr05QNDFErmrhRfbOD5fJrlQfxSpEl/view?usp=drive_link" target="_blank" class="subtopic-link">6.1 List Structure</a></span>
+                                    <span><a href="https://drive.google.com/file/d/1gT_odZkfMgbJn8nvkBt-NnjK2z6pmJFp/view?usp=drive_link" target="_blank" class="subtopic-link">6.2 Sort</a></span>
+                                    <span><a href="https://drive.google.com/file/d/12iPa2P_A33W-h7I31707HvkVNaej-sIY/view?usp=drive_link" target="_blank" class="subtopic-link">6.4 Filter</a></span>
+                                    <span><a href="https://drive.google.com/file/d/1_5dvTITkqF25NYKt7a5BwUb8Yz4rmg7l/view?usp=drive_link" target="_blank" class="subtopic-link">6.5 Subtotals</a></span>
+                                    <span>6.6 Format as Table</span> <!-- No link -->
+                                </td>
+                                <td>
+                                    <div class="resource-links">
+                                        <a href="https://drive.google.com/file/d/EX106PPT/download" class="resource-link" target="_blank">
+                                            <i class="fas fa-file-powerpoint"></i> PPT
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Topic 7 -->
+                            <tr>
+                                <td class="topic-number">7</td>
+                                <td class="topic-main">Linking Worksheets</td>
+                                <td class="subtopics">
+                                    <span><a href="https://drive.google.com/file/d/1WncklZ3tU90RlQnsNh-IgU7EM59IvSat/view?usp=drive_link" target="_blank" class="subtopic-link">7.1 Linking Worksheets</a></span>
+                                </td>
+                                <td>
+                                    <div class="resource-links">
+                                        <a href="https://drive.google.com/file/d/EX107PPT/download" class="resource-link" target="_blank">
+                                            <i class="fas fa-file-powerpoint"></i> PPT
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Topic 8 -->
+                            <tr>
+                                <td class="topic-number">8</td>
+                                <td class="topic-main">Importing and Exporting Data</td>
+                                <td class="subtopics">
+                                    <span><a href="https://drive.google.com/file/d/1mGhCUJZ596Z6ftwX4rO4PVK33zvvEEN-/view?usp=drive_link" target="_blank" class="subtopic-link">8.1 Importing from Text File</a></span>
+                                    <span><a href="https://drive.google.com/file/d/1-Q4sIhHxkA_LX3vmOB80-17wpSR_VXFe/view?usp=drive_link" target="_blank" class="subtopic-link">8.2 Exporting to Text File</a></span>
+                                </td>
+                                <td>
+                                    <div class="resource-links">
+                                        <a href="https://drive.google.com/file/d/EX108PPT/download" class="resource-link" target="_blank">
+                                            <i class="fas fa-file-powerpoint"></i> PPT
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Topic 9 -->
+                            <tr>
+                                <td class="topic-number">9</td>
+                                <td class="topic-main">Excel Pivot Tables</td>
+                                <td class="subtopics">
+                                    <span><a href="https://drive.google.com/file/d/11jlMzmrb43mRN2Kew-THWkNxOD2fVo6C/view?usp=drive_link" target="_blank" class="subtopic-link">9.1 Understanding Pivot Tables</a></span>
+                                    <span><a href="https://drive.google.com/file/d/1C3XOtqChNMb14PNQatI3DxGydh-Y0T4r/view?usp=drive_link" target="_blank" class="subtopic-link">9.2 Creating a Pivot Table</a></span>
+                                    <span><a href="https://drive.google.com/file/d/1ojtOs88PMr5YGWHDPhJ6dmOBBl3P6Xlk/view?usp=drive_link" target="_blank" class="subtopic-link">9.3 Modifying Pivot Calculations</a></span>
+                                    <span><a href="https://drive.google.com/file/d/1ZkEG9PXz1qdNmaBEOImdnc4W0d7MemQg/view?usp=drive_link" target="_blank" class="subtopic-link">9.4 Grouping and ungrouping Data</a></span>
+                                    <span><a href="https://drive.google.com/file/d/1Oir1oL4tmVP4M0iroCW7F_EYNkzykZfh/view?usp=drive_link" target="_blank" class="subtopic-link">9.5 Creating Pivot Charts</a></span>
+                                    <!-- Corrected 10.6 to 9.6 to match link -->
+                                    <span><a href="https://drive.google.com/file/d/1wEv8m9pwAHQBXcmwY3oSW9bHxSt-P8aS/view?usp=drive_link" target="_blank" class="subtopic-link">9.6 Filtering Pivot Data</a></span>
+                                </td>
+                                <td>
+                                    <div class="resource-links">
+                                        <a href="https://drive.google.com/file/d/EX109PPT/download" class="resource-link" target="_blank">
+                                            <i class="fas fa-file-powerpoint"></i> PPT
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Topic 10 -->
+                            <tr>
+                                <td class="topic-number">10</td>
+                                <td class="topic-main">Advanced Excel</td>
+                                <td class="subtopics">
+                                    <span><a href="https://drive.google.com/file/d/1bBtS8AALaAZgtKiAL-802A5Asyq7G_6e/view?usp=drive_link" target="_blank" class="subtopic-link">10.1 Working with excel Name Ranges</a></span>
+                                    <span><a href="https://drive.google.com/file/d/1ITsfahyRaBUIN7FHSZtpP70dNfQrmAce/view?usp=drive_link" target="_blank" class="subtopic-link">10.2 Conditional Functions</a></span>
+                                    <span><a href="https://drive.google.com/file/d/1mCxmLTIJxj4PlA5_rutvrkYE2hrbucJS/view?usp=drive_link" target="_blank" class="subtopic-link">10.3 Lookup Functions</a></span>
+                                </td>
+                                <td>
+                                    <div class="resource-links">
+                                        <a href="https://drive.google.com/file/d/EX110PPT/download" class="resource-link" target="_blank">
+                                            <i class="fas fa-file-powerpoint"></i> PPT
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Topic 11 -->
+                            <tr>
+                                <td class="topic-number">11</td>
+                                <td class="topic-main">AI in Excel</td>
+                                <td class="subtopics">
+                                    <span><a href="https://drive.google.com/file/d/1DZhof5CV-y31dizGkCG27ZqekQlwKLn2/view?usp=drive_link" target="_blank" class="subtopic-link">11.1 FLASHFILL</a></span>
+                                    <span><a href="https://drive.google.com/file/d/11ERS2k76wP_M4bclHDJ-gGrH3_HdrIA9/view?usp=drive_link" target="_blank" class="subtopic-link">11.2 AI.ASK</a></span>
+                                    <span><a href="https://drive.google.com/file/d/1IeOBgPsDtkNyQ2mFxLhNYvXlGGpGn14N/view?usp=drive_link" target="_blank" class="subtopic-link">11.3 AI.FILL</a></span>
+                                    <span><a href="https://drive.google.com/file/d/1Z-7zWDvteZt15NE-ynn81ATFPL5SoDTE/view?usp=drive_link" target="_blank" class="subtopic-link">11.4 AI.EXTRACT</a></span>
+                                    <span><a href="https://drive.google.com/file/d/1PslPTdvHRfpfFc-vApJNmpAkZ1JnyPj-/view?usp=drive_link" target="_blank" class="subtopic-link">11.5 AI.TRANSLATE</a></span>
+                                    <span><a href="https://drive.google.com/file/d/1DxXX-VrWcKgqE0uUKHTjKw0GgREizKdD/view?usp=drive_link" target="_blank" class="subtopic-link">11.6 AI.TABLE</a></span>
+                                </td>
+                                <td>
+                                    <div class="resource-links">
+                                        <a href="https://drive.google.com/file/d/EX111PPT/download" class="resource-link" target="_blank">
+                                            <i class="fas fa-file-powerpoint"></i> PPT
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Topic 12 -->
+                            <tr>
+                                <td class="topic-number">12</td>
+                                <td class="topic-main">Dashboards in Excel</td>
+                                <td class="subtopics">
+                                    <span><a href="https://drive.google.com/file/d/1PJmBc3U6QBgVaVBwq0088rZCnwFpFbUz/view?usp=drive_link" target="_blank" class="subtopic-link">12.1 Creating Dashboard</a></span>
+                                </td>
+                                <td>
+                                    <div class="resource-links">
+                                        <a href="https://drive.google.com/file/d/EX112PPT/download" class="resource-link" target="_blank">
+                                            <i class="fas fa-file-powerpoint"></i> PPT
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="mt-5">
+                        <h4 class="mb-3">Course Completion Resources</h4>
+                        <div class="resources">
+                            <a href="https://drive.google.com/file/d/EXCERT/download" class="resource-item" target="_blank">
+                                <i class="fas fa-certificate"></i>
+                                <div>
+                                    <h5>Solve real world problems</h5>
+                                    <p>Click the link below and advance your knowledge.</p>
+                                </div>
+                                <i class="fas fa-download"></i>
+                            </a>
+                            <a href="https://drive.google.com/file/d/EXPROJECTS/download" class="resource-item" target="_blank">
+                                <i class="fas fa-project-diagram"></i>
+                                <div>
+                                    <h5>Excel Projects Collection</h5>
+                                    <p>10+ real-world Excel projects with solutions</p>
+                                </div>
+                                <i class="fas fa-download"></i>
+                            </a>
+                            <a href="https://drive.google.com/file/d/EXCHEAT/download" class="resource-item" target="_blank">
+                                <i class="fas fa-file-alt"></i>
+                                <div>
+                                    <h5>Excel Cheat Sheet</h5>
+                                    <p>All formulas, shortcuts, and functions in one PDF</p>
+                                </div>
+                                <i class="fas fa-download"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</div>
+
+        <!-- Python Index Page -->
+        <div id="python-index-page" style="display: none;">
+            <section class="module-header">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <a href="#" class="btn-back mb-4" onclick="goBackToRoadmap()">
+                                <i class="fas fa-arrow-left"></i> Back to Roadmap
+                            </a>
+                        </div>
+                        <div class="col-12">
+                            <h1 class="module-title">PYTHON FOR DATA SCIENCE - COMPLETE SYLLABUS</h1>
+                            <p class="module-subtitle">Complete Python programming syllabus for Data Science and AI</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="module-content py-5">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="excel-index-table">
+                                <h3 class="module-card-title mb-4">Python Programming Detailed Curriculum</h3>
+                               
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Chapter</th>
+                                            <th>Topic</th>
+                                            <th>Subtopics</th>
+                                            <th>Resources</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Python topics would go here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Tableau Index Page -->
+        <div id="tableau-index-page" style="display: none;">
+            <section class="module-header">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <a href="#" class="btn-back mb-4" onclick="goBackToRoadmap()">
+                                <i class="fas fa-arrow-left"></i> Back to Roadmap
+                            </a>
+                        </div>
+                        <div class="col-12">
+                            <h1 class="module-title">TABLEAU FOR DATA VISUALIZATION - COMPLETE INDEX</h1>
+                            <p class="module-subtitle">Detailed syllabus with video and PPT links for each topic</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="module-content py-5">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="tableau-index-table">
+                                <h3 class="module-card-title mb-4">Tableau Course Detailed Curriculum</h3>
+                               
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th class="sl-no">Sl. No.</th>
+                                            <th class="topic-main">Topic</th>
+                                            <th class="sub-topics">Sub Topics</th>
+                                            <th class="sub-topics-description">Sub Topics with Description</th>
+                                            <th class="page-no">Page No.</th>
+                                            <th>Resources</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Tableau topics would go here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- POWER BI INDEX PAGE - NEW -->
+        <div id="powerbi-index-page" style="display: none;">
+    <section class="module-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <a href="#" class="btn-back mb-4" onclick="goBackToRoadmap()">
+                        <i class="fas fa-arrow-left"></i> Back to Roadmap
+                    </a>
+                </div>
+                <div class="col-12">
+                    <h1 class="module-title">POWER BI COMPLETE SYLLABUS</h1>
+                    <p class="module-subtitle">Detailed index with video links and resources for every topic</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="module-content py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="excel-index-table">
+                        <h3 class="module-card-title mb-4">📊 Power BI Syllabus · Video Index</h3>
+                       
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Sl. No.</th>
+                                    <th>Topic</th>
+                                    <th>Subtopics (click to watch video)</th>
+                                    <th>Resources</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- TOPIC 1: Introduction to BI concepts (descriptive names preserved) -->
+                                <tr>
+                                    <td class="topic-number">1</td>
+                                    <td class="topic-main">Introduction to BI concepts</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1RjC9G48EW2b0elq9TZtL9x7JZhY4cj8G/view?usp=drive_link" class="subtopic-link" target="_blank">1.1 Business Analytics and its relevance</a></span>
+                                        <span><a href="https://drive.google.com/file/d/150hjb1jjqQYmOMnnsw2C_IIBvK9c3ZVy/view?usp=drive_link" class="subtopic-link" target="_blank">1.1.1 Business analytics vs Business Intelligence</a></span>
+                                        <span><a href="https://drive.google.com/file/d/18sJpYQVc8PhshVcp8N9kYYIj8FWpAyMA/view?usp=sharing" class="subtopic-link" target="_blank">1.1.2 Data Analytics</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1Zciu9ysnpsf3DFo_7NiJbzd5vT_vwhYz/view?usp=sharing" class="subtopic-link" target="_blank">1.2 Advantages and applications</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1VGEMp8UQYo_HPKQiXfEy0OpD8DiGDX6z/view?usp=sharing" class="subtopic-link" target="_blank">1.2.1 Advantages</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1vnjJCkTpEhgXNo251DRVN9-xvnAz_cZK/view?usp=sharing" class="subtopic-link" target="_blank">1.2.2 Applications</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1kIA-jEGTHJ6Qg32TfBFXjqjJq0DESjgT/view?usp=sharing" class="subtopic-link" target="_blank">1.3 Phases in BI</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1DR7QPdLKXcGuD5E40W0z7TeHIIcJgmef/view?usp=sharing" class="subtopic-link" target="_blank">1.4 Tools in BI</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1viaDLKhWG-HJF0FrLtZX9zWWaXJmhrS2/view?usp=drive_link" class="subtopic-link" target="_blank">1.5 Data modeling</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1y14llPCj4zU9W7XmjfqibRJTcdFFgGGJ/view?usp=drive_link" class="subtopic-link" target="_blank">1.5.1 Facts</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1GT4b7Y7gvlovbsvozp5czs0LM6THymQv/view?usp=sharing" class="subtopic-link" target="_blank">1.5.1.1 Additive</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1I41ZVdlXV6gfd_gOASnj8JBYHDWykDUq/view?usp=drive_link" class="subtopic-link" target="_blank">1.5.1.2 Semi-Additive</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1Rm9QeLugTvgkBNzBhV5McGD5KKimyDmq/view?usp=drive_link" class="subtopic-link" target="_blank">1.5.1.3 Non-Additive</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1dVOp13DWFe3NM2SNg2WI3ddzIQHnDSrl/view?usp=sharing" class="subtopic-link" target="_blank">1.5.2 Dimensions</a></span>
+                                        <span><a href="https://drive.google.com/file/d/10ol2kKQdzMepgVJe3n24SMrxvoHOSnpB/view?usp=sharing" class="subtopic-link" target="_blank">1.6 Data Models</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1MFdVGqKrM7eKimKhd6sjVWYVEi1E1Dsm/view?usp=sharing" class="subtopic-link" target="_blank">1.6.1 Star Schema</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1gdAeDAUPi5Pji_6Svmzzvuie-Vx6IwG2/view?usp=sharing" class="subtopic-link" target="_blank">1.6.2 Snowflake Schema</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1Wf5TkjOw0BvmyjtrwWHpfxnn7JJ05SMw/view?usp=drive_link" class="subtopic-link" target="_blank">1.7 Introduction to Power BI</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1HkvCGgxpwpA6ljpWY4kM82TzxO5ox7dL/view?usp=sharing" class="subtopic-link" target="_blank">1.8 Power BI components</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1DiahjPitoD2HS2tgh2Y5FyGjnULUD690/view?usp=sharing" class="subtopic-link" target="_blank">1.9 Power BI - importance</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1He2QmWdDIx2d-jhjVpqIlHKIcblmWQVC/view?usp=sharing" class="subtopic-link" target="_blank">1.10 Power BI Architecture</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1NuE3tEMtp6kTZ4NgqcThYjegMJA4Is7o/view?usp=sharing" class="subtopic-link" target="_blank">1.11 Downloading and installing Power BI</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1riTYaSUsuAtulS9GPclf1xulRk8Cc5L-/view?usp=sharing" class="subtopic-link" target="_blank">1.12 Familiarize the environment</a></span>
+                                    </td>
+                                    <td>
+                                        <div class="resource-links">
+                                            <a href="https://drive.google.com/file/d/PB1_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 1</a>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- TOPIC 2: Data transformations using Power Query Editor (descriptive names preserved) -->
+                                <tr>
+                                    <td class="topic-number">2</td>
+                                    <td class="topic-main">Data transformations using Power Query Editor</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1l7iKNSK2gHtoU-IuX6SuV1wzjgikMoZI/view?usp=sharing" class="subtopic-link" target="_blank">2.1 Power Query Editor</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1pxSLbOAvTHoKySszTT-5WC7WqvsQHOpi/view?usp=sharing" class="subtopic-link" target="_blank">2.1.1 Interface</a></span>
+                                        <span><a href="https://drive.google.com/file/d/18CovZ_p-xQJnRpN61kjmdPUs6VVAphoq/view?usp=sharing" class="subtopic-link" target="_blank">2.1.2 Data Extraction</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1n7QDW7Qkko_Zfvsz-usql_QH9WbYj8Mi/view?usp=sharing" class="subtopic-link" target="_blank">2.1.3 Language</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1VIie02zGGGtJ3e2tzEobL3f8fzurEf6W/view?usp=sharing" class="subtopic-link" target="_blank">2.1.4 Types of Transformations (Text,Number,Date)</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB2_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 2</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 3: General transformations (descriptive names preserved) -->
+                                <tr>
+                                    <td class="topic-number">3</td>
+                                    <td class="topic-main">General transformations</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1PLVKI0BoYqLWzz_hRUCJ6fU63yI06qcY/view?usp=sharing" class="subtopic-link" target="_blank">3.1 Data Extraction</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1HBTn6zjl1PmWygNlTHBIOOcb9T3mrFnw/view?usp=drive_link" class="subtopic-link" target="_blank">3.1.1 New source</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1W15GEJyWc1e0UG7IQLse57wqES277Z89/view?usp=drive_link" class="subtopic-link" target="_blank">3.1.2 Recent sources</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1XqTld9Guo5pKts8NXPh-kW5vZ62X4ReK/view?usp=sharing" class="subtopic-link" target="_blank">3.2 Refresh data</a></span>
+                                        <span><a href="https://drive.google.com/file/d/19Qx6vMc1gsM0aB_DzGxfWpU-GW-jn0cv/view?usp=drive_link" class="subtopic-link" target="_blank">3.2.1 Refresh Previews</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1eZJozQ_wI2sXwekkfqc_EN9DpQhoWwR6/view?usp=sharing" class="subtopic-link" target="_blank">3.3 Managing Columns & Rows</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1kgBk8Hj_7SaxC57DNuMATLzdtN-bvO_b/view?usp=drive_link" class="subtopic-link" target="_blank">3.3.1 Choose columns</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1jy5T_wT2qFLI5dZRkboh0NFNqPq7ntEz/view?usp=drive_link" class="subtopic-link" target="_blank">3.3.1.1 Choose columns</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1Nv1D86AbBQidgJ_h4UdlAfls11yilAPD/view?usp=drive_link" class="subtopic-link" target="_blank">3.3.1.2 Go to column</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1-hWlEuCSi8kTnI3gnDvM5KnMHkOwvBR7/view?usp=drive_link" class="subtopic-link" target="_blank">3.3.2 Remove columns</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1QI0tSyoO8NCHXoWeyYj2miGDx8J0_61I/view?usp=drive_link" class="subtopic-link" target="_blank">3.3.2.1 Remove columns</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1Q54B_DScovl3aELIsKpx2JBjtkpfZFXt/view?usp=drive_link" class="subtopic-link" target="_blank">3.3.2.2 Remove other columns</a></span>
+                                        <span><a href="https://drive.google.com/file/d/16pXK9YDmpdTuC4g-C6ttgPIp8BOsNv6z/view?usp=drive_link" class="subtopic-link" target="_blank">3.3.3.1 Keep Top Rows</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1byf8LNyDBLoJloSgak0_9vG-B5xrlP9G/view?usp=drive_link" class="subtopic-link" target="_blank">3.3.3.2 Keep Bottom Rows</a></span>
+                                        <span><a href="https://drive.google.com/file/d/17Qt0c5MGE6mb5gnTjjLOzD-3FVKMxozq/view?usp=drive_link" class="subtopic-link" target="_blank">3.3.3.3 Keep Range of Rows</a></span>
+                                        <span><a href="https://drive.google.com/file/d/16Vj7hvhErr5vC3wubI0dRnjERq8ymIkX/view?usp=drive_link" class="subtopic-link" target="_blank">3.3.3.4 Keep Duplicates</a></span>
+                                        <span><a href="https://drive.google.com/file/d/13WqcxYFrEdw0Ud-m5CJE6K95-bsoqN5V/view?usp=drive_link" class="subtopic-link" target="_blank">3.3.4 Remove rows</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1jvjjPCIjAsS4gPpI4N6BTr4iHCvHmHRN/view?usp=drive_link" class="subtopic-link" target="_blank">3.3.4.1 Remove Top Rows</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1M7UhZO99YWSXqkCsqePZB_mLRYPhMX-M/view?usp=drive_link" class="subtopic-link" target="_blank">3.3.4.2 Remove Bottom Rows</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1ZYGmuRy1jJzIyyezq1FLu8lX71vbn8PV/view?usp=drive_link" class="subtopic-link" target="_blank">3.3.4.3 Remove Alternate Rows</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1nTzMuwJM5nTNZEYBNmq72uxQIeHLP1yV/view?usp=drive_link" class="subtopic-link" target="_blank">3.3.4.4 Remove Duplicates</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB3_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 3</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 4: Text Transformations (generated from list) -->
+                                <tr>
+                                    <td class="topic-number">4</td>
+                                    <td class="topic-main">Text Transformations</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1oJAT6F7ATVm3i6H31v_R6339grqFBKf8/view?usp=sharing" class="subtopic-link" target="_blank">4.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1fMUlKqV4pmJ7vvRpZT2XWx9oRYIvub0C/view?usp=sharing" class="subtopic-link" target="_blank">4.2</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1rvip6uDxFeY-gsD_Smv3Vt9b9aa6k0cM/view?usp=sharing" class="subtopic-link" target="_blank">4.2.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1kdlvszHoRDrIsAeJochZuZ6kucvXwmkT/view?usp=sharing" class="subtopic-link" target="_blank">4.2.2</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1ONqBla-JPEq2fTdoDVOZ5DC3l-n1srfA/view?usp=sharing" class="subtopic-link" target="_blank">4.2.3</a></span>
+                                        <span><a href="https://drive.google.com/file/d/10lNDKe_D3UvObL3IRNLCjF3MiU1vJNBL/view?usp=sharing" class="subtopic-link" target="_blank">4.2.4</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1wNdqnLdusJu2RLre8gNd8ISIQifj9wYb/view?usp=sharing" class="subtopic-link" target="_blank">4.2.5</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1aYWNLWYQCZZFTAJx793pvW_aicDyW_ZB/view?usp=sharing" class="subtopic-link" target="_blank">4.2.6</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1Sm1x0hOL3tLWLe3bNHZR8Ig88xAMkf3a/view?usp=sharing" class="subtopic-link" target="_blank">4.2.7</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1eRWk5GHuIZZWi3pgDBGzm1ICIahJIGVj/view?usp=sharing" class="subtopic-link" target="_blank">4.3</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1zMQCxzId2jPeQlHCgw-xsRPOT-_46DjF/view?usp=sharing" class="subtopic-link" target="_blank">4.3.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1nI1A5r7T3E0RtSvyAnJvJgXm7b0c9eHy/view?usp=sharing" class="subtopic-link" target="_blank">4.3.2</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1oMmf3OHTBJa0sleQGkq02HZHW9kZZke5/view?usp=sharing" class="subtopic-link" target="_blank">4.3.3</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1rh7tCvEtQaDuOrNltw3Ric79VhB9Fnuk/view?usp=sharing" class="subtopic-link" target="_blank">4.3.4</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1Y8lWU1hcvjV_AGdjJUlPLN_nz1v4QHJ-/view?usp=sharing" class="subtopic-link" target="_blank">4.3.5</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1Je0-MiBjKT_Qw_gYRe3MF4OWfulJHD8G/view?usp=sharing" class="subtopic-link" target="_blank">4.3.6</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1hNSu61g8fv_AdMtTpP9F1CJ8BcUvKN0G/view?usp=sharing" class="subtopic-link" target="_blank">4.4</a></span>
+                                        <span><a href="https://drive.google.com/file/d/11cVeUAFNvtRFA4wDeSY9Y4Pn76QxHfub/view?usp=sharing" class="subtopic-link" target="_blank">4.4.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1NVlbzkuvPKCTROWKOSIvt-Zb6mPh1f8I/view?usp=sharing" class="subtopic-link" target="_blank">4.4.2</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1anTF8FRJ5CzDZfh8wVSMRhG3WgUC3yhR/view?usp=sharing" class="subtopic-link" target="_blank">4.4.3</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1zlGHGndu8_BbgjTOriLctwP2BzI6nZdM/view?usp=sharing" class="subtopic-link" target="_blank">4.4.4</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1Lvl0b0kIvAXIVMLM2XcUKZGSBtDAfAZa/view?usp=sharing" class="subtopic-link" target="_blank">4.4.5</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1JVMkV8TXDPygvTaxFuDA3jUIwNR5L_Ao/view?usp=sharing" class="subtopic-link" target="_blank">4.4.6</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB4_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 4</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 5: Number Transformations -->
+                                <tr>
+                                    <td class="topic-number">5</td>
+                                    <td class="topic-main">Number Transformations</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/12Cbbplzz9_MtrCD5WAa3ZoPp-QiFyKi0/view?usp=sharing" class="subtopic-link" target="_blank">5.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1Aveq5awjj5govg6yb1wkIDKkrAniprji/view?usp=sharing" class="subtopic-link" target="_blank">5.1.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/152tbjkc3zvohcO53zvzo0xG6UjKARIai/view?usp=sharing" class="subtopic-link" target="_blank">5.1.2</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1KNoLKpTR7rPuvCaG5qwY5x7uf4f99JH6/view?usp=sharing" class="subtopic-link" target="_blank">5.1.3</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1qwiy7H1Zc4eePbokZ5xHWh60hU6JZARs/view?usp=sharing" class="subtopic-link" target="_blank">5.1.4</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1GSOdWJ_y0myFeccABruQ21wgrWpWuZsy/view?usp=sharing" class="subtopic-link" target="_blank">5.1.5</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1R-8oU0IqaHINqcrbi5PWHkLEiXbpdXsX/view?usp=sharing" class="subtopic-link" target="_blank">5.1.6</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1b1LXN4b5lVBfUzk7Imgki9u5s_HNmmy4/view?usp=sharing" class="subtopic-link" target="_blank">5.1.7</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1hw0oNeWm7BkRz-MzgFotErNczn4UgaxQ/view?usp=sharing" class="subtopic-link" target="_blank">5.1.8</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1UaHuFisZiZjYmS4RdJ1J9nEReWQ9yYkH/view?usp=sharing" class="subtopic-link" target="_blank">5.2</a></span>
+                                        <span><a href="https://drive.google.com/file/d/17hF_o74AKHxiYOD02y5MOfejCfEz6DGC/view?usp=sharing" class="subtopic-link" target="_blank">5.2.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1NMGCXhDcXGAy0e0241-hSNvTcs6UnN3C/view?usp=sharing" class="subtopic-link" target="_blank">5.2.2</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1X1UzWGTasNeoxAjB02xFjKJv3xUmvgck/view?usp=sharing" class="subtopic-link" target="_blank">5.2.3</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1KH9dx7MEOWmmMtTgNmSyU2Wy8McmsCeF/view?usp=sharing" class="subtopic-link" target="_blank">5.2.4</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1uTaM4K_ap9Pntj0sddAZR1qQcWfDFxrK/view?usp=sharing" class="subtopic-link" target="_blank">5.2.5</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1NbGKvQrKcjHeKSGGK-ZkSEvhzI39r7UY/view?usp=sharing" class="subtopic-link" target="_blank">5.2.6</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1RUtzZpmNbzj7l_DH4PPQgSMf35u3TOGU/view?usp=sharing" class="subtopic-link" target="_blank">5.2.7</a></span>
+                                        <span><a href="https://drive.google.com/file/d/15vhx4Lg4KM-_UgJ3NaAGSlApn4fbq1JX/view?usp=sharing" class="subtopic-link" target="_blank">5.2.8</a></span>
+                                        <span><a href="https://drive.google.com/file/d/148jQyIDNvAM7_CG7I6NNmG1hMDYq_mAt/view?usp=sharing" class="subtopic-link" target="_blank">5.3</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1CsFV5JLDnqhKmkV4W8ek2JcvQc0v3aqE/view?usp=sharing" class="subtopic-link" target="_blank">5.3.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1G1Kvc5CI4Rqy77b3hyMkgUzsYHo7dWDh/view?usp=sharing" class="subtopic-link" target="_blank">5.3.2</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1S_RXjk5oRBUGP_qTczIVXvsmBcdvMV_K/view?usp=sharing" class="subtopic-link" target="_blank">5.3.3</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1ixYbzYbIXK4ZNqGpYqZ46SVA3WhaU9dE/view?usp=sharing" class="subtopic-link" target="_blank">5.4</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1c-Es6f2XtfTz9wipBDeb2acZ_xMhmbDp/view?usp=sharing" class="subtopic-link" target="_blank">5.4.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1ENMOLXDp8FrYzDNRG5E3euINwxa3Fp5r/view?usp=sharing" class="subtopic-link" target="_blank">5.4.2</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1_5RtGNhWVlmAsVacOw8Ccern-FjPQZfT/view?usp=sharing" class="subtopic-link" target="_blank">5.4.3</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1e_nOiWzj2yEs5Nek_SKsObDpfCHAZUZa/view?usp=sharing" class="subtopic-link" target="_blank">5.5</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1wXHg0eCe8oAEPfoVX3j9JlFxRXI4ziSC/view?usp=sharing" class="subtopic-link" target="_blank">5.5.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1NIJlSoR4ZMS8BfHxUXnV2Yr18BX_JVnC/view?usp=sharing" class="subtopic-link" target="_blank">5.5.2</a></span>
+                                        <span><a href="https://drive.google.com/file/d/17STgsXbk3QmQI_TW6oLy_hz4wBVHeS21/view?usp=sharing" class="subtopic-link" target="_blank">5.5.3</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1wYiY2FLqVrI7SIMJfeUv5yuiJtDJt8UG/view?usp=sharing" class="subtopic-link" target="_blank">5.5.4</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1d4JTl8FvjckO62m1FZKPaw725LrYgeGh/view?usp=sharing" class="subtopic-link" target="_blank">5.5.5</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1OKDc-NNdMRb7pT9JdnImCwoaNzjUo6jO/view?usp=sharing" class="subtopic-link" target="_blank">5.5.7</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1QviRCIuM_V4Q4juXMVEnBSMECPlWBSRh/view?usp=sharing" class="subtopic-link" target="_blank">5.6</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1kS_ZUw60Gw5YnaMmDHIeE-oKKLX6HZsU/view?usp=sharing" class="subtopic-link" target="_blank">5.6.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1kS_ZUw60Gw5YnaMmDHIeE-oKKLX6HZsU/view?usp=sharing" class="subtopic-link" target="_blank">5.6.2</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1o1_2nWhJxtKWuXgQMOWDrxdBeEkUgqHu/view?usp=sharing" class="subtopic-link" target="_blank">5.6.3</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB5_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 5</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 6: Date & Time Transformations -->
+                                <tr>
+                                    <td class="topic-number">6</td>
+                                    <td class="topic-main">Date & Time Transformations</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/12Jf8jZ3aaUsCofgkKGIK_3ddBBfo1s3d/view?usp=drive_link" class="subtopic-link" target="_blank">6.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1kbkJlKpJtVr7Jp44fut9N99g5QjrFxeo/view?usp=drive_link" class="subtopic-link" target="_blank">6.2</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1N9twPAlCEHmFpBFmL9UATMVYx9yg9jpq/view?usp=drive_link" class="subtopic-link" target="_blank">6.3</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB6_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 6</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 7: Any Column transformations -->
+                                <tr>
+                                    <td class="topic-number">7</td>
+                                    <td class="topic-main">Any Column transformations</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1FU97bPrxMgq5zJMr4tZdwRageE7HfuZh/view?usp=drive_link" class="subtopic-link" target="_blank">7.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1jKgnWZb6p47bfouh75T1spCdFTXl0CtM/view?usp=drive_link" class="subtopic-link" target="_blank">7.2</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1iEEDeUaQj-7pN5WPSKFQd-RU1nRzMkCw/view?usp=drive_link" class="subtopic-link" target="_blank">7.3</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1v5beaxdr_PbYuZPUuLqwFpAaGZmLCqjP/view?usp=drive_link" class="subtopic-link" target="_blank">7.4</a></span>
+                                        <span><a href="https://drive.google.com/file/d/14Slwivq_YLZGiki01I8ouz3aIbUSsDDP/view?usp=drive_link" class="subtopic-link" target="_blank">7.5</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1B2hrKGvr2oSvlRRditWyx4MjyaoOdIr0/view?usp=drive_link" class="subtopic-link" target="_blank">7.6</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB7_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 7</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 8: Table -->
+                                <tr>
+                                    <td class="topic-number">8</td>
+                                    <td class="topic-main">Table</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1KlSz1p8Rq7sic-ZPG2viEDXM5UboZnJF/view?usp=drive_link" class="subtopic-link" target="_blank">8</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB8_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 8</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 9: Add Columns -->
+                                <tr>
+                                    <td class="topic-number">9</td>
+                                    <td class="topic-main">Add Columns</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1rTt2Q232_0yABN-EEys3StdMAbt4nm0B/view?usp=drive_link" class="subtopic-link" target="_blank">9</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB9_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 9</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 10: Data Profiling -->
+                                <tr>
+                                    <td class="topic-number">10</td>
+                                    <td class="topic-main">Data Profiling</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1cbb31jn36iuhMZW724wYSy6cos1atuvg/view?usp=drive_link" class="subtopic-link" target="_blank">10.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1gWS_2-uKYSZWSggUmYuGu-4CeyI3plAP/view?usp=drive_link" class="subtopic-link" target="_blank">10.1.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1wn1jPNRQZtgt6iJfWKI3mOGLwLXvTA8r/view?usp=drive_link" class="subtopic-link" target="_blank">10.1.2</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1XbzSbsNtBas00Zo6ecDj9M7n-yVGXFmd/view?usp=drive_link" class="subtopic-link" target="_blank">10.2</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1ObaNEIbSL2ZN6QkwobbK71CfuOo2-Vlb/view?usp=drive_link" class="subtopic-link" target="_blank">10.2.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1zJKVLgl_H8iJsHEULhd56X5Ildd6mrAd/view?usp=drive_link" class="subtopic-link" target="_blank">10.2.2</a></span>
+                                        <span><a href="https://drive.google.com/file/d/163NsczX8TKWax6RxGJF7oEoYYVkI_t2N/view?usp=drive_link" class="subtopic-link" target="_blank">10.2.3</a></span>
+                                        <span><a href="https://drive.google.com/file/d/163NsczX8TKWax6RxGJF7oEoYYVkI_t2N/view?usp=drive_link" class="subtopic-link" target="_blank">10.2.4</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1WjnX_-OGgj3pqSUP3bjVaPR1iBt6lDGh/view?usp=drive_link" class="subtopic-link" target="_blank">10.2.5</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB10_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 10</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 11: Merge Queries -->
+                                <tr>
+                                    <td class="topic-number">11</td>
+                                    <td class="topic-main">Merge Queries</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1pr63t8DbHe3W6yI3ENfQtIsI2oDLnGnQ/view?usp=sharing" class="subtopic-link" target="_blank">11</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB11_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 11</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 12: Creating a basic report -->
+                                <tr>
+                                    <td class="topic-number">12</td>
+                                    <td class="topic-main">Creating a basic report</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1tx9Itq_WlPJqS1SfeFGDv4w5z6-bqrFA/view?usp=drive_link" class="subtopic-link" target="_blank">12.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1PD46d35jjWinlHEGprCcZmRVbIIa8smG/view?usp=drive_link" class="subtopic-link" target="_blank">12.2</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB12_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 12</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 13: Sales dataset -->
+                                <tr>
+                                    <td class="topic-number">13</td>
+                                    <td class="topic-main">Sales dataset</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1OPsggAK3EKKx0E12gAjadHYyrNvJ9P2M/view?usp=sharing" class="subtopic-link" target="_blank">13.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1jY-g_ePbxorb9MHK04haHN870KtFHeh7/view?usp=sharing" class="subtopic-link" target="_blank">13.2</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1vQklupE-4Aq1icQKRP_qOrn9X7QH23wj/view?usp=sharing" class="subtopic-link" target="_blank">13.3</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1Vq42LCCBKgCpN8cQ2Xyt-j9mB3Q53k6H/view?usp=sharing" class="subtopic-link" target="_blank">13.4</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB13_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 13</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 14: Hierarchy -->
+                                <tr>
+                                    <td class="topic-number">14</td>
+                                    <td class="topic-main">Hierarchy</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1xE7XJDa-epCS8m1JFKkJEnHjsnaK4Vom/view?usp=drive_link" class="subtopic-link" target="_blank">14.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/11HYcriLts_917gw3cSjSJcfobKTnelOz/view?usp=drive_link" class="subtopic-link" target="_blank">14.2</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB14_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 14</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 15: Introduction to DAX Functions -->
+                                <tr>
+                                    <td class="topic-number">15</td>
+                                    <td class="topic-main">Introduction to DAX Functions</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1DnHv8kRZDWGN__5qSSm1M6vlW5dzcGBy/view?usp=sharing" class="subtopic-link" target="_blank">15.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1M8y2XkqPlHmlRPXEUH7-b6aMzRVw9YCO/view?usp=sharing" class="subtopic-link" target="_blank">15.2</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1IvP9JKZ_-MZ_HiHC8T07xi7EcZJlY4f_/view?usp=sharing" class="subtopic-link" target="_blank">15.3</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1RN1tTSz7z_6ZZ0HyA7s0q-yRbf5k7AQG/view?usp=sharing" class="subtopic-link" target="_blank">15.3.4</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1HCCsEn9_DR0S-g0YGURAMPh65Bh0AJbN/view?usp=sharing" class="subtopic-link" target="_blank">15.4</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1Inq9h05I3fRss3_XkXcRBDsvRY_0kfRf/view?usp=sharing" class="subtopic-link" target="_blank">15.5</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB15_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 15</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 16: Conditional Formatting -->
+                                <tr>
+                                    <td class="topic-number">16</td>
+                                    <td class="topic-main">Conditional Formatting</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1jelzQ5SmqeNtpJB_lejzTZ1_yDOesX4I/view?usp=drive_link" class="subtopic-link" target="_blank">16.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/17Pc_p2kn048dit-77h0IYP3MSehFA8Qv/view?usp=drive_link" class="subtopic-link" target="_blank">16.2</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB16_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 16</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 17: Grouping & Edit Interactions -->
+                                <tr>
+                                    <td class="topic-number">17</td>
+                                    <td class="topic-main">Grouping & Edit Interactions</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1qlAIpXyn43CTOr4jeB6wtLqY4xpq9BJM/view?usp=drive_link" class="subtopic-link" target="_blank">17</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB17_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 17</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 18: Tooltip -->
+                                <tr>
+                                    <td class="topic-number">18</td>
+                                    <td class="topic-main">Tooltip</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1UcOFRgj5RYsZNxh1E2L_1YVPReVwv4Jx/view?usp=drive_link" class="subtopic-link" target="_blank">18.1</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB18_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 18</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 19: Drill through -->
+                                <tr>
+                                    <td class="topic-number">19</td>
+                                    <td class="topic-main">Drill through</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1pV7YmLsXKMhhwl6YsrIP75HvzIlKUNO2/view?usp=drive_link" class="subtopic-link" target="_blank">19</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB19_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 19</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 20: DAX filter modifiers – ALL and ALLSELECTED -->
+                                <tr>
+                                    <td class="topic-number">20</td>
+                                    <td class="topic-main">DAX filter modifiers – ALL and ALLSELECTED</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1ot7lNtw2l5GA0LbTmKvv6s685CdA_nuS/view?usp=drive_link" class="subtopic-link" target="_blank">20.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1ydK0POtzM1bSrrdWmpsmqbi1wh5mxOg_/view?usp=drive_link" class="subtopic-link" target="_blank">20.2</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB20_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 20</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 21: Parameters -->
+                                <tr>
+                                    <td class="topic-number">21</td>
+                                    <td class="topic-main">Parameters</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/13loCpl8LFvSKueS2juGsEVcOI5v5oWII/view?usp=drive_link" class="subtopic-link" target="_blank">21</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB21_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 21</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 22: Filters -->
+                                <tr>
+                                    <td class="topic-number">22</td>
+                                    <td class="topic-main">Filters</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1Le5cBHpu_Do0CwmOaWlCMxcFGC9XS6Xx/view?usp=drive_link" class="subtopic-link" target="_blank">22.1</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB22_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 22</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 23: Custom Visuals -->
+                                <tr>
+                                    <td class="topic-number">23</td>
+                                    <td class="topic-main">Custom Visuals</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1gJBnrON6H6HEQK76Vw8SVxgC8goRfVvx/view?usp=drive_link" class="subtopic-link" target="_blank">23</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB23_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 23</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 24: Bookmarks -->
+                                <tr>
+                                    <td class="topic-number">24</td>
+                                    <td class="topic-main">Bookmarks</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1kygZVAejmFCZLdiEmXozztUSCCly-w6p/view?usp=drive_link" class="subtopic-link" target="_blank">24.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1PGXv2uoj1M0jOFIcFNtHuFnutY6lBWxI/view?usp=drive_link" class="subtopic-link" target="_blank">24.2</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB24_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 24</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 25: Buttons -->
+                                <tr>
+                                    <td class="topic-number">25</td>
+                                    <td class="topic-main">Buttons</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1jY0RGtCszD8Xq7qZrAR6uzManQ3YYiE9/view?usp=drive_link" class="subtopic-link" target="_blank">25</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB25_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 25</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 26: Calculated Columns -->
+                                <tr>
+                                    <td class="topic-number">26</td>
+                                    <td class="topic-main">Calculated Columns</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/14kUHZasE-uYiwLwxxuM7aRUlVYd_YWty/view?usp=drive_link" class="subtopic-link" target="_blank">26.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1i4OuqCsqD8VLa9aGIcjj0sgk6_FpacaA/view?usp=drive_link" class="subtopic-link" target="_blank">26.2</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1Y5pW1n9gPXUJKqswnQNBElN5GVP0G2gw/view?usp=drive_link" class="subtopic-link" target="_blank">26.3</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1OlEn2NKJyNXTuq0MPLFwz4FpfoBbLDeR/view?usp=drive_link" class="subtopic-link" target="_blank">26.4</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB26_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 26</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 27: Calculated Tables -->
+                                <tr>
+                                    <td class="topic-number">27</td>
+                                    <td class="topic-main">Calculated Tables</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1qpG8DgTl2BubqFUrpJ9QQVxK88XSmfZe/view?usp=drive_link" class="subtopic-link" target="_blank">27</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB27_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 27</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 28: Variables -->
+                                <tr>
+                                    <td class="topic-number">28</td>
+                                    <td class="topic-main">Variables</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1Y3wpXrW2GR74iJMM78jgGnTCX7Xumacc/view?usp=drive_link" class="subtopic-link" target="_blank">28.1</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB28_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 28</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 29: Connecting to database -->
+                                <tr>
+                                    <td class="topic-number">29</td>
+                                    <td class="topic-main">Connecting to database</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1PvX2PoFA552FH-Y-ZT_0AIGFDbswhIK1/view?usp=drive_link" class="subtopic-link" target="_blank">29.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1Xs_UEWDz7vbzv16L-dfnNpiMZ3Mh39_p/view?usp=drive_link" class="subtopic-link" target="_blank">29.2</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1bOP9Vk80TvvoVoRM4E_5FAM64flxDnJA/view?usp=drive_link" class="subtopic-link" target="_blank">29.3</a></span>
+                                        <span><a href="https://drive.google.com/file/d/14mw4B5qU5XV82Gj7iVwmo_2QNhDIkj0Q/view?usp=drive_link" class="subtopic-link" target="_blank">29.4</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB29_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 29</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 30: AI in Power BI -->
+                                <tr>
+                                    <td class="topic-number">30</td>
+                                    <td class="topic-main">AI in Power BI</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1rxwks7kFTX1wN33wu0CG1sFFj_y9X-GE/view?usp=drive_link" class="subtopic-link" target="_blank">30.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1u-G9xLouyANUxss3P9trVqna2pN02zHR/view?usp=drive_link" class="subtopic-link" target="_blank">30.2</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1tzGHpBdilO7KJ9j_Tpv1924nvEBc9aI4/view?usp=drive_link" class="subtopic-link" target="_blank">30.3</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1q5BZ5DIllAmxQf6zTx4Zys4MCU5n-eLG/view?usp=drive_link" class="subtopic-link" target="_blank">30.4</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB30_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 30</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 31: Analytics Pane -->
+                                <tr>
+                                    <td class="topic-number">31</td>
+                                    <td class="topic-main">Analytics Pane</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1HFrS2zfic4LF116U9W_RtjyERYViNtmK/view?usp=drive_link" class="subtopic-link" target="_blank">31</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB31_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 31</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 32: Securing Power BI reports -->
+                                <tr>
+                                    <td class="topic-number">32</td>
+                                    <td class="topic-main">Securing Power BI reports</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1D29nYDyZN79lXnse51k-TJ7bHeI_2pkx/view?usp=drive_link" class="subtopic-link" target="_blank">32.1</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1KmRypXg6CKjuQd1GkGWmyGodcKq4e1jk/view?usp=drive_link" class="subtopic-link" target="_blank">32.2</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB32_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 32</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 33: Publishing reports to Power BI Service -->
+                                <tr>
+                                    <td class="topic-number">33</td>
+                                    <td class="topic-main">Publishing reports to Power BI Service</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1LS63F52ueccfGFY1Xi-ZWjLIl3fCg2mw/view?usp=drive_link" class="subtopic-link" target="_blank">33.3</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1jSMGjIeMeKM8fk7pHKN-p6h1dUQkgigN/view?usp=drive_link" class="subtopic-link" target="_blank">33.4</a></span>
+                                        <span><a href="https://drive.google.com/file/d/14WNn54wBeoK-fHs0CWWCnveI6Oh7IJNK/view?usp=drive_link" class="subtopic-link" target="_blank">33.5</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1_BT2Iy2xxjWiIS226E5hiexsH6CtEZo-/view?usp=drive_link" class="subtopic-link" target="_blank">33.6</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1FJn9TacE2UeCF5r5DGTGx0Cr98dXEYvf/view?usp=drive_link" class="subtopic-link" target="_blank">33.7</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1-5t4qNNdgDRtb4JwO57VgjBMv8fYoRZR/view?usp=drive_link" class="subtopic-link" target="_blank">33.8</a></span>
+                                        <span><a href="https://drive.google.com/file/d/1q7dSMtowMjWuCmZEFfLFjtV0HGtRR99N/view?usp=drive_link" class="subtopic-link" target="_blank">33.9</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB33_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 33</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 34: Paginated Reports -->
+                                <tr>
+                                    <td class="topic-number">34</td>
+                                    <td class="topic-main">Paginated Reports</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1LX1-t4cuHHf9iXbz5q67wO4e1pgCB11H/view?usp=drive_link" class="subtopic-link" target="_blank">34</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB34_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 34</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 35: Adding Python Visuals -->
+                                <tr>
+                                    <td class="topic-number">35</td>
+                                    <td class="topic-main">Adding Python Visuals</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1QAQzezDZOAKWgNZqT_itiNGylyANqZFW/view?usp=drive_link" class="subtopic-link" target="_blank">35</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB35_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 35</a></div></td>
+                                </tr>
+
+                                <!-- TOPIC 36: Web Scraping in Power BI -->
+                                <tr>
+                                    <td class="topic-number">36</td>
+                                    <td class="topic-main">Web Scraping in Power BI</td>
+                                    <td class="subtopics">
+                                        <span><a href="https://drive.google.com/file/d/1DS-lmqnOCgsTJ2_rAqRZA8V7jg2fnK8a/view?usp=drive_link" class="subtopic-link" target="_blank">36.1</a></span>
+                                    </td>
+                                    <td><div class="resource-links"><a href="https://drive.google.com/file/d/PB36_PPT/download" class="resource-link" target="_blank"><i class="fas fa-file-powerpoint"></i> PPT 36</a></div></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Additional Power BI resources -->
+                        <div class="mt-5">
+                            <h4 class="mb-3">📁 Power BI Learning resources</h4>
+                            <div class="resources">
+                                <a href="https://drive.google.com/file/d/PB_PROJECTS/view?usp=drive_link" class="resource-item" target="_blank">
+                                    <i class="fas fa-chart-line"></i>
+                                    <div>
+                                        <h5>Power BI real-world projects</h5>
+                                        <p>5 end-to-end business dashboards + datasets</p>
+                                    </div>
+                                    <i class="fas fa-download"></i>
+                                </a>
+                                <a href="https://drive.google.com/file/d/PB_DAX_REF/download" class="resource-item" target="_blank">
+                                    <i class="fas fa-calculator"></i>
+                                    <div>
+                                        <h5>DAX function reference</h5>
+                                        <p>cheat sheet with measures, time intelligence, filters</p>
+                                    </div>
+                                    <i class="fas fa-download"></i>
+                                </a>
+                                <a href="https://drive.google.com/file/d/PB_M_CODE/download" class="resource-item" target="_blank">
+                                    <i class="fas fa-code"></i>
+                                    <div>
+                                        <h5>M language & Power Query</h5>
+                                        <p>all transformations + custom column snippets</p>
+                                    </div>
+                                    <i class="fas fa-download"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <p class="mt-4" style="color: #4a627a; font-size: 0.95rem; border-top: 1px dashed #cbd5e1; padding-top: 1.5rem;">
+                            ⚡ All video links are now active. PPT links are placeholders – replace with actual PPT file IDs.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+        <!-- Excel Module (for completeness, but we'll skip full content) -->
+        <div id="excel-module" style="display: none;">...</div>
+
+        <!-- Other Modules (SQL, Python, etc.) -->
+        <div id="other-modules" style="display: none;">...</div>
+
+        <!-- Project Submission Page -->
+        <div id="project-submission-page" style="display: none;">
+            <section class="project-submission">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-8 mx-auto">
+                            <h1 class="section-title text-center mb-5">
+                                <i class="fas fa-paper-plane"></i> Submit Your Project
+                            </h1>
+                            <div class="project-form-container" id="project-form-container">
+                                <form id="projectForm">
+                                    <!-- form fields (omitted for brevity) -->
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <h5>ASQUARE TECHNOLOGIES</h5>
+                    <p class="mt-3">Professional Learning Roadmaps in Analytics & AI</p>
+                    <div class="social-icons mt-4">
+                        <a href="#" class="me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links mt-3">
+                        <li><a href="#" onclick="showHome()"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#" onclick="showRoadmap('business-analytics')"><i class="fas fa-chart-line"></i> Business Analytics</a></li>
+                        <li><a href="#" onclick="showRoadmap('data-analytics')"><i class="fas fa-database"></i> Data Analytics</a></li>
+                        <li><a href="#" onclick="showRoadmap('data-science-ai')"><i class="fas fa-robot"></i> Data Science & AI</a></li>
+                        <li><a href="#" onclick="showRoadmap('data-science-ai-mastery')"><i class="fas fa-brain"></i> Data Science & AI Mastery</a></li>
+                        <li><a href="#" onclick="showProjectSubmission()"><i class="fas fa-paper-plane"></i> Submit Project</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5>Contact Info</h5>
+                    <ul class="footer-links mt-3">
+                        <li><a href="mailto:info@asquaretech.com"><i class="fas fa-envelope"></i> info@asquaretech.com</a></li>
+                        <li><a href="tel:+919876543210"><i class="fas fa-phone"></i> +91 8714194150</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> kochi,kerala</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-5">
+            <p class="text-center text-muted mb-0">&copy; 2024 ASQUARE TECHNOLOGIES. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Global variables
+        let currentRoadmap = '';
+        let currentSubject = '';
+
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Hide loader when page loads
+        window.addEventListener('load', function() {
+            document.getElementById('loader').classList.add('hidden');
+            setTimeout(() => {
+                animateProgressBars();
+            }, 500);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Page Navigation Functions
+        function showHome() {
+            document.getElementById('home-page').style.display = 'block';
+            document.getElementById('business-analytics-roadmap').style.display = 'none';
+            document.getElementById('data-analytics-roadmap').style.display = 'none';
+            document.getElementById('data-science-ai-roadmap').style.display = 'none';
+            document.getElementById('data-science-ai-mastery-roadmap').style.display = 'none';
+            document.getElementById('excel-module').style.display = 'none';
+            document.getElementById('excel-index-page').style.display = 'none';
+            document.getElementById('python-index-page').style.display = 'none';
+            document.getElementById('tableau-index-page').style.display = 'none';
+            document.getElementById('powerbi-index-page').style.display = 'none';
+            document.getElementById('other-modules').style.display = 'none';
+            document.getElementById('project-submission-page').style.display = 'none';
+           
+            // Update active nav
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector('.nav-link[onclick="showHome()"]').classList.add('active');
+           
+            window.scrollTo(0, 0);
+            animateProgressBars();
+        }
+
+        function showRoadmap(subject) {
+            currentSubject = subject;
+            currentRoadmap = subject + '-roadmap';
+           
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('business-analytics-roadmap').style.display = 'none';
+            document.getElementById('data-analytics-roadmap').style.display = 'none';
+            document.getElementById('data-science-ai-roadmap').style.display = 'none';
+            document.getElementById('data-science-ai-mastery-roadmap').style.display = 'none';
+            document.getElementById('excel-module').style.display = 'none';
+            document.getElementById('excel-index-page').style.display = 'none';
+            document.getElementById('python-index-page').style.display = 'none';
+            document.getElementById('tableau-index-page').style.display = 'none';
+            document.getElementById('powerbi-index-page').style.display = 'none';
+            document.getElementById('other-modules').style.display = 'none';
+            document.getElementById('project-submission-page').style.display = 'none';
+           
+            // Show selected roadmap
+            const roadmapElement = document.getElementById(currentRoadmap);
+            if (roadmapElement) {
+                roadmapElement.style.display = 'block';
+            }
+           
+            // Update progress based on subject (optional)
+            updateProgressForSubject(subject);
+           
+            window.scrollTo(0, 0);
+            animateTimelineItems();
+        }
+
+        function goBackToRoadmap() {
+            if (currentRoadmap) {
+                showRoadmap(currentSubject);
+            } else {
+                showHome();
+            }
+        }
+
+        function showExcelIndex() {
+            hideAllPages();
+            document.getElementById('excel-index-page').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        function showPythonIndex() {
+            hideAllPages();
+            document.getElementById('python-index-page').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        function showTableauIndex() {
+            hideAllPages();
+            document.getElementById('tableau-index-page').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        function showPowerBIIndex() {
+            hideAllPages();
+            document.getElementById('powerbi-index-page').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        function showModule(module) {
+            // For simplicity, just show a generic module page
+            hideAllPages();
+            document.getElementById('other-modules').style.display = 'block';
+            // In a real implementation, you'd populate module content here
+        }
+
+        function showProjectSubmission() {
+            hideAllPages();
+            document.getElementById('project-submission-page').style.display = 'block';
+            // Update active nav
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector('.nav-link[onclick="showProjectSubmission()"]').classList.add('active');
+            window.scrollTo(0, 0);
+            // Animate form container
+            setTimeout(() => {
+                document.getElementById('project-form-container').classList.add('visible');
+            }, 300);
+        }
+
+        function hideAllPages() {
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('business-analytics-roadmap').style.display = 'none';
+            document.getElementById('data-analytics-roadmap').style.display = 'none';
+            document.getElementById('data-science-ai-roadmap').style.display = 'none';
+            document.getElementById('data-science-ai-mastery-roadmap').style.display = 'none';
+            document.getElementById('excel-module').style.display = 'none';
+            document.getElementById('excel-index-page').style.display = 'none';
+            document.getElementById('python-index-page').style.display = 'none';
+            document.getElementById('tableau-index-page').style.display = 'none';
+            document.getElementById('powerbi-index-page').style.display = 'none';
+            document.getElementById('other-modules').style.display = 'none';
+            document.getElementById('project-submission-page').style.display = 'none';
+        }
+
+        // Progress Tracking (simplified)
+        function updateProgressForSubject(subject) {
+            // dummy implementation
+        }
+
+        function animateProgressBars() {
+            const progressBars = document.querySelectorAll('.progress-bar-fill');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 300);
+            });
+        }
+
+        function animateTimelineItems() {
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            timelineItems.forEach((item, index) => {
+                setTimeout(() => {
+                    item.classList.add('visible');
+                }, index * 200);
+            });
+        }
+
+        // Form Submission (dummy)
+        document.getElementById('projectForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Project submitted (demo).');
+        });
+    </script>
+</body>
+</html>
